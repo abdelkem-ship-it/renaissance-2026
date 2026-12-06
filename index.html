@@ -241,6 +241,51 @@ body.scene-morocco #cosmos{background:radial-gradient(ellipse at 18% 25%,rgba(34
 .weather-actions{position:relative;z-index:2}
 .weather-actions .btn{margin:4px 6px 4px 0}
 .weather-panel .note{position:relative;z-index:2}
+
+/* RENAISSANCE COMMAND-DECK REFINEMENT — legacy Safari-safe */
+body{background:#030712;color:#f5f8ff;background-image:radial-gradient(ellipse at 50% -12%,rgba(19,100,147,.42),transparent 48%),radial-gradient(ellipse at 100% 42%,rgba(83,46,115,.16),transparent 38%),linear-gradient(180deg,#061222 0%,#030712 65%,#080d19 100%)}
+.top{background:linear-gradient(180deg,rgba(3,10,20,.98),rgba(4,17,31,.91));border-bottom:1px solid rgba(112,224,255,.28);box-shadow:0 12px 34px rgba(0,0,0,.4)}
+.brand{color:#f3d48a;text-shadow:0 0 16px rgba(231,184,94,.22);letter-spacing:4px}
+.hero-title{color:#f4f8ff;text-shadow:0 0 26px rgba(65,205,255,.38)}
+.command-hero{min-height:210px;padding:27px 22px 24px;border:1px solid rgba(221,184,112,.58);background:radial-gradient(circle at 78% 48%,rgba(35,181,218,.22),transparent 23%),radial-gradient(circle at 83% 50%,rgba(27,102,155,.22),transparent 38%),linear-gradient(112deg,rgba(4,19,37,.99),rgba(7,38,61,.96) 58%,rgba(19,24,49,.99));box-shadow:0 18px 48px rgba(0,0,0,.48),inset 0 0 38px rgba(67,182,226,.08)}
+.command-hero:before{width:170px;height:170px;right:24px;top:20px;border:1px solid rgba(101,225,255,.55);box-shadow:0 0 0 10px rgba(101,225,255,.05),0 0 0 22px rgba(101,225,255,.035),0 0 36px rgba(44,196,255,.23),inset 0 0 25px rgba(44,196,255,.15);animation:reactorPulse 5s ease-in-out infinite}
+.command-hero:after{width:130px;height:130px;right:44px;top:40px;border:1px dashed rgba(241,203,127,.56);box-shadow:0 0 0 8px rgba(241,203,127,.035);animation:reactorSpin 28s linear infinite}
+.hero-kicker{color:#f0d18c;letter-spacing:3px}
+.hero-title{font-size:30px;max-width:72%;letter-spacing:-.7px}
+.hero-copy{font-size:13px;max-width:70%;color:#c4d9e8}
+.hero-status{border-color:rgba(228,193,124,.45);color:#f6dfa9;background:rgba(20,25,39,.72)}
+.panel,.tile,.family-card{background:linear-gradient(145deg,rgba(13,31,52,.97),rgba(5,15,29,.98));border-color:rgba(112,191,224,.24);box-shadow:0 13px 32px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.035)}
+.panel{position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:linear-gradient(180deg,#d9b66f,#35c7e7,transparent);opacity:.75}
+.panel h2,.panel h3{color:#d8f6ff;letter-spacing:.2px}
+.eyebrow{color:#e2c17e;letter-spacing:2px}
+.tile{position:relative;overflow:hidden;border-radius:17px}
+.tile:before{content:"";position:absolute;right:-28px;top:-34px;width:100px;height:100px;border:1px solid rgba(92,214,244,.18);border-radius:50%;box-shadow:0 0 0 10px rgba(92,214,244,.025),0 0 0 20px rgba(92,214,244,.018)}
+.tile .value{color:#f1d48e;text-shadow:0 0 16px rgba(226,190,115,.22)}
+.nav{background:rgba(3,11,22,.94);border-bottom:1px solid rgba(105,204,238,.18)}
+.nav button{border-radius:9px;border-color:rgba(102,185,216,.24);background:rgba(14,35,57,.9);transition:background .25s ease,border-color .25s ease,transform .25s ease}
+.nav button.active{background:linear-gradient(120deg,#145d79,#18334e);border-color:#e0c17f;box-shadow:0 0 18px rgba(48,196,231,.18),inset 0 0 12px rgba(255,255,255,.04)}
+.family-stage{min-height:190px;background:radial-gradient(circle at 82% 50%,rgba(39,180,212,.23),transparent 28%),linear-gradient(120deg,rgba(8,21,39,.98),rgba(13,39,58,.96),rgba(16,18,38,.98));border-color:rgba(225,190,119,.4)}
+.family-heading{color:#fff;text-shadow:0 0 20px rgba(62,202,240,.25)}
+.family-card{border-radius:19px;transition:transform .25s ease,border-color .25s ease}
+.family-card:active{transform:scale(.985);border-color:rgba(228,192,122,.8)}
+.family-portrait{height:180px;background:radial-gradient(circle at 50% 30%,rgba(111,222,244,.26),transparent 44%),linear-gradient(145deg,#102b45,#12152b 72%,#2c203a)}
+.family-card-body{padding:15px}
+.family-name{color:#f0d18c;font-size:23px}
+.family-description{font-size:12px;line-height:1.55;color:#b9ccdc}
+.family-select,.btn{border-color:rgba(227,194,129,.55);background:linear-gradient(120deg,#14516a,#102a45);box-shadow:0 5px 16px rgba(0,0,0,.22)}
+.weather-panel{border-color:rgba(227,194,129,.45);background:radial-gradient(circle at 90% 10%,rgba(28,154,192,.2),transparent 30%),linear-gradient(145deg,#0b2038,#081321)}
+.weather-reading #weatherTemp{color:#f3d28a;text-shadow:0 0 20px rgba(232,190,110,.25)}
+.weather-status-fallback{margin-top:9px;padding:10px;border:1px solid rgba(232,190,110,.4);border-radius:10px;background:rgba(2,10,20,.55);font-size:12px}
+.weather-status-fallback a{display:inline-block;margin-top:8px;color:#f2d38e;text-decoration:none;border:1px solid rgba(232,190,110,.5);border-radius:8px;padding:8px 11px}
+.living-scene{border-color:rgba(227,194,129,.42);box-shadow:0 16px 38px rgba(0,0,0,.42)}
+.morocco-hero{border-color:rgba(227,194,129,.55);box-shadow:0 15px 40px rgba(0,0,0,.4)}
+input,select,textarea{background:rgba(3,14,26,.92);border-color:rgba(112,197,225,.32);color:#f4f8ff}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+@keyframes reactorPulse{0%,100%{opacity:.7;box-shadow:0 0 0 10px rgba(101,225,255,.04),0 0 0 22px rgba(101,225,255,.025),0 0 30px rgba(44,196,255,.17)}50%{opacity:1;box-shadow:0 0 0 13px rgba(101,225,255,.07),0 0 0 28px rgba(101,225,255,.035),0 0 42px rgba(44,196,255,.29)}}
+@keyframes reactorSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media(max-width:600px){.hero-title{font-size:24px;max-width:78%}.command-hero{min-height:185px;padding:22px 16px}.command-hero:before{right:-55px;top:8px}.command-hero:after{right:-35px;top:28px}.family-portrait{height:155px}}
+@media(prefers-reduced-motion:reduce){.command-hero:before,.command-hero:after{animation:none}.nav button,.family-card{transition:none}}
 </style>
 </head>
 <body>
@@ -259,7 +304,7 @@ body.scene-morocco #cosmos{background:radial-gradient(ellipse at 18% 25%,rgba(34
 <main>
 <div class="tab active" id="overview"><div class="scene-ribbon" id="ribbon-overview"><span><i class="live-dot"></i>THE FAMILY UNIVERSE · COMMAND DECK</span><span>◆ R26</span></div>
 <div class="command-hero"><div class="hero-kicker">Renaissance intelligence · private family edition</div><div class="hero-title" id="welcome">Your home. In sync.</div><div class="hero-copy" id="todayLine">One connected view of the people, plans and rhythms that make your home.</div><div class="hero-status">◆ SYSTEM ONLINE · LEGACY SAFARI MODE</div></div>
-<section class="weather-panel panel"><div class="weather-top"><div><div class="eyebrow">Outside / Live conditions</div><h2>Weather around home</h2><div class="muted" id="weatherStatus">Location is only used after you choose to share it.</div></div><div class="weather-symbol" id="weatherSymbol">☼</div></div><div class="weather-reading"><span id="weatherTemp">—°</span><div><strong id="weatherSummary">Ready when you are</strong><div class="muted" id="weatherDetails">Temperature · wind · rain</div></div></div><div class="weather-forecast" id="weatherForecast"><span>Today's forecast will appear here.</span></div><div class="weather-place-row"><input id="weatherPlace" type="text" value="" placeholder="Enter town or postcode (e.g. Aubange, Luxembourg)" autocapitalize="words"></div><div class="weather-actions"><button class="btn" type="button" onclick="window.loadWeatherForPlace()">GET WEATHER FOR THIS PLACE</button><button class="btn" type="button" onclick="window.loadRenaissanceWeather()">USE DEVICE LOCATION</button></div><div class="note">Older Safari workaround: enter a town manually if GPS fails. The place is sent to Open-Meteo for geocoding; its coordinates are then used for the forecast.</div></section>
+<section class="weather-panel panel"><div class="weather-top"><div><div class="eyebrow">Outside / Live conditions</div><h2>Weather around home</h2><div class="muted" id="weatherStatus">Location is only used after you choose to share it.</div></div><div class="weather-symbol" id="weatherSymbol">☼</div></div><div class="weather-reading"><span id="weatherTemp">—°</span><div><strong id="weatherSummary">Ready when you are</strong><div class="muted" id="weatherDetails">Temperature · wind · rain</div></div></div><div class="weather-forecast" id="weatherForecast"><span>Today's forecast will appear here.</span></div><div class="weather-place-row"><input id="weatherPlace" type="text" value="" placeholder="Enter town or postcode (e.g. Aubange, Luxembourg)" autocapitalize="words"></div><div id="weatherFallback"></div><div class="weather-actions"><button class="btn" type="button" onclick="window.loadWeatherForPlace()">GET WEATHER FOR THIS PLACE</button><button class="btn" type="button" onclick="window.loadRenaissanceWeather()">USE DEVICE LOCATION</button></div><div class="note">Older Safari workaround: enter a town manually if GPS fails. The place is sent to Open-Meteo for geocoding; its coordinates are then used for the forecast.</div></section>
 <div class="eyebrow">Command centre / Today</div>
 <h2>Household overview</h2>
 <p class="lead">Your household at a glance.</p>
@@ -490,7 +535,7 @@ document.getElementById('weatherForecast').innerHTML=html||'<span>Current condit
 function renaissanceFetchForecast(lat,lon,place){
 document.getElementById('weatherStatus').innerHTML='Connecting to forecast service for '+place+'…';
 var url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(lat)+'&longitude='+encodeURIComponent(lon)+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=3&timezone=auto';
-renaissanceWeatherRequest(url,function(d,err){if(!d){document.getElementById('weatherStatus').innerHTML='Weather request failed ('+err+'). Try another network or open the forecast directly.';return;}if(!d.current){document.getElementById('weatherStatus').innerHTML='Unexpected response from weather service.';return;}renaissanceRenderWeather(d,place);});
+renaissanceWeatherRequest(url,function(d,err){if(!d){document.getElementById('weatherStatus').innerHTML='Dashboard request failed ('+err+'). Use the direct forecast fallback below.';var fb=document.getElementById('weatherFallback');if(fb){fb.innerHTML='<a target="_blank" rel="noopener" href="https://wttr.in/'+encodeURIComponent(place)+'?m">OPEN LIVE FORECAST FOR '+String(place).replace(/[<>]/g,'')+' IN SAFARI</a>';fb.className='weather-status-fallback';}return;}if(!d.current){document.getElementById('weatherStatus').innerHTML='Unexpected response from weather service.';return;}renaissanceRenderWeather(d,place);});
 }
 window.loadWeatherForPlace=function(){
 var input=document.getElementById('weatherPlace'),place=input?input.value.replace(/^\s+|\s+$/g,''):'';if(!place){document.getElementById('weatherStatus').innerHTML='Enter a town or postcode first.';return;}
