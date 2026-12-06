@@ -10,7 +10,7 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:#030914;color:#effbff}
-body{background:radial-gradient(ellipse at 50% -10%,rgba(0,206,255,.23),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(24,92,155,.2),transparent 40%),linear-gradient(150deg,#030914,#071a2c 54%,#030914);background-attachment:fixed}
+body{background:#030914;position:relative}
 button,input,select,textarea{font:inherit}
 .top{padding:22px 16px 13px;background:linear-gradient(180deg,rgba(3,10,20,.98),rgba(4,17,31,.94));border-bottom:1px solid rgba(94,224,255,.35);box-shadow:0 8px 32px rgba(0,0,0,.38)}
 .brand{font-size:10px;letter-spacing:3.5px;color:#75efff;text-transform:uppercase;text-shadow:0 0 12px rgba(62,222,255,.6)}
@@ -63,10 +63,39 @@ textarea{min-height:82px;resize:vertical}
 .hero-status{display:inline-block;margin-top:13px;padding:7px 10px;border-radius:20px;border:1px solid rgba(140,238,255,.35);background:rgba(2,20,35,.48);font-size:9px;letter-spacing:.8px;color:#c8f7ff}
 .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
 .section-head .eyebrow{margin:0}
+
+/* CINEMATIC AMBIENT WALLPAPER — tuned for legacy iPad Safari */
+#cosmos{position:fixed;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 18% 18%,rgba(0,192,255,.20),transparent 38%),radial-gradient(ellipse at 82% 72%,rgba(87,38,190,.18),transparent 42%),linear-gradient(145deg,#020713 0%,#071a31 48%,#030817 100%)}
+#cosmos:before{content:"";position:absolute;inset:-35%;background:radial-gradient(ellipse at 30% 42%,rgba(0,224,255,.17),transparent 22%),radial-gradient(ellipse at 65% 58%,rgba(89,86,255,.16),transparent 25%),radial-gradient(ellipse at 52% 22%,rgba(0,110,180,.12),transparent 30%);animation:nebulaDrift 28s ease-in-out infinite alternate}
+#cosmos:after{content:"";position:absolute;inset:0;opacity:.48;background-image:radial-gradient(1px 1px at 8% 18%,#d7faff 99%,transparent),radial-gradient(1px 1px at 21% 72%,#7ceaff 99%,transparent),radial-gradient(2px 2px at 37% 31%,#fff 99%,transparent),radial-gradient(1px 1px at 56% 13%,#a7f3ff 99%,transparent),radial-gradient(1px 1px at 73% 48%,#fff 99%,transparent),radial-gradient(2px 2px at 89% 23%,#8deaff 99%,transparent),radial-gradient(1px 1px at 92% 81%,#fff 99%,transparent),radial-gradient(1px 1px at 44% 88%,#8deaff 99%,transparent);background-size:310px 260px;animation:starDrift 90s linear infinite}
+@keyframes nebulaDrift{0%{transform:translate3d(-2%,0,0) scale(1)}100%{transform:translate3d(3%,2%,0) scale(1.08)}}
+@keyframes starDrift{0%{background-position:0 0}100%{background-position:310px 260px}}
+@keyframes orbitSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes lightSweep{0%{transform:translateX(-130%) skewX(-18deg);opacity:0}18%{opacity:.55}55%{opacity:.16}100%{transform:translateX(220%) skewX(-18deg);opacity:0}}
+.top,main{position:relative;z-index:1}
+.top{background:linear-gradient(180deg,rgba(2,7,18,.84),rgba(4,17,31,.70));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.command-hero{min-height:220px;padding:26px 20px 22px;background:radial-gradient(ellipse at 78% 45%,rgba(16,202,255,.22),transparent 34%),linear-gradient(125deg,rgba(5,27,54,.90),rgba(9,24,58,.76) 56%,rgba(15,35,77,.82));box-shadow:0 18px 55px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.14)}
+.command-hero:before{width:205px;height:205px;right:-34px;top:4px;border:1px solid rgba(112,239,255,.55);box-shadow:0 0 0 9px rgba(86,220,255,.06),0 0 0 22px rgba(86,220,255,.035),0 0 42px rgba(31,208,255,.22);animation:orbitSpin 34s linear infinite}
+.command-hero:after{width:142px;height:142px;right:-2px;top:35px;border:1px dashed rgba(160,244,255,.58);box-shadow:0 0 28px rgba(41,210,255,.25);animation:orbitSpin 22s linear infinite reverse}
+.command-hero{ }
+.command-hero .hero-title{max-width:70%;font-size:29px;letter-spacing:-.8px}
+.command-hero .hero-copy{max-width:68%}
+.command-hero .hero-status{position:relative;overflow:hidden;box-shadow:0 0 18px rgba(45,218,255,.12)}
+.command-hero .hero-status:after{content:"";position:absolute;top:-20%;left:0;width:35%;height:140%;background:linear-gradient(90deg,transparent,rgba(184,250,255,.48),transparent);animation:lightSweep 5.5s ease-in-out infinite}
+.tile,.panel{background:linear-gradient(145deg,rgba(13,39,68,.84),rgba(4,15,31,.90));-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);border-color:rgba(95,218,255,.34)}
+.tile:after{animation:orbitSpin 48s linear infinite}
+.tile .symbol{font-size:25px}
+nav button.active{box-shadow:0 0 22px rgba(17,198,231,.52),inset 0 0 12px rgba(255,255,255,.16)}
+.hero-kicker{color:#a7f4ff}
+.hero-title{text-shadow:0 0 28px rgba(75,220,255,.42)}
+@media(max-width:420px){.command-hero{min-height:205px}.command-hero .hero-title{font-size:25px;max-width:76%}.command-hero .hero-copy{max-width:74%}}
+@media(prefers-reduced-motion:reduce){#cosmos:before,#cosmos:after,.command-hero:before,.command-hero:after,.tile:after,.command-hero .hero-status:after{animation:none}}
+
 @media(min-width:650px){.top{padding:25px 24px 14px}.hero{font-size:38px}main{padding:22px}.tile{width:calc(25% - 10px)}.panel{padding:19px}.hero-title{font-size:34px}}
 </style>
 </head>
 <body>
+<div id="cosmos" aria-hidden="true"></div>
 <header class="top">
 <div class="brand">Renaissance 2026 · Family intelligence</div>
 <div class="hero">Your home. In sync.</div>
@@ -160,7 +189,7 @@ textarea{min-height:82px;resize:vertical}
 </section>
 <section class="panel"><h3>Privacy & connections</h3><div class="muted">• This prototype stores records in this browser's local storage.<br>• It does not automatically transmit family data to a server.<br>• Family location, room sensors, external calendars, notifications and live AI are not connected.<br>• The GitHub source repository is public: do not put passwords, access codes or sensitive family details in the code.</div></section>
 </div>
-<div class="footer">RENAISSANCE 2026 · BUILD 0.2 · LEGACY SAFARI EDITION</div>
+<div class="footer">RENAISSANCE 2026 · BUILD 0.4 · CINEMATIC LEGACY EDITION</div>
 </main>
 <script>
 (function(){
