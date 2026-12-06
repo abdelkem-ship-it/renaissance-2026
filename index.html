@@ -327,6 +327,15 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .overview-weather-tools .weather-forecast{flex-basis:100%;font-size:10px;margin-top:3px}
 @media(max-width:680px){.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.overview-card{min-height:108px;padding:10px}.overview-head{gap:7px}.overview-weather{min-width:112px}.overview-foot{font-size:8px}}
 
+
+/* Consistent subject colour on navigation */
+#nav button[data-tab="family"]{border-color:rgba(230,189,112,.38)}#nav button[data-tab="family"].active{background:rgba(125,87,29,.42);border-color:#e6bd70}
+#nav button[data-tab="home"]{border-color:rgba(53,201,232,.38)}#nav button[data-tab="home"].active{background:rgba(20,105,129,.42);border-color:#35c9e8}
+#nav button[data-tab="pantry"]{border-color:rgba(240,163,74,.38)}#nav button[data-tab="pantry"].active{background:rgba(134,78,23,.42);border-color:#f0a34a}
+#nav button[data-tab="calendar"]{border-color:rgba(167,139,250,.38)}#nav button[data-tab="calendar"].active{background:rgba(92,64,151,.42);border-color:#a78bfa}
+#nav button[data-tab="fitness"]{border-color:rgba(77,159,255,.38)}#nav button[data-tab="fitness"].active{background:rgba(31,83,151,.42);border-color:#4d9fff}
+#nav button[data-tab="morocco"]{border-color:rgba(57,190,126,.38)}#nav button[data-tab="morocco"].active{background:rgba(24,105,70,.42);border-color:#39be7e}
+
 </style>
 </head>
 <body>
@@ -381,8 +390,8 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <section class="panel"><h3>Latest family updates</h3><div id="familyList" class="empty">No check-ins yet.</div></section>
 </div>
 <div class="tab" id="home"><div class="scene-ribbon" id="ribbon-home"><span><i class="live-dot"></i>THE ENVIRONMENT · HOME ATMOSPHERE</span><span>◆ R26</span></div>
-<div class="eyebrow">Home / Comfort</div><h2>Living room atmosphere</h2>
-<section class="living-scene panel" aria-label="Illustrated living room"><div class="living-window"><i></i><i></i><i></i></div><div class="living-wall-art"><span>R</span></div><div class="living-lamp"><i></i></div><div class="living-plant"><i></i><b></b><em></em></div><div class="living-sofa"><i></i><b></b><em></em></div><div class="living-table"><i></i></div><div class="living-floor"></div><div class="living-caption"><span>THE FAMILY LOUNGE</span><strong>Warmth lives here.</strong><small>Illustrated home scene · climate readings remain manual</small></div></section>
+<div class="eyebrow">HOME · ROOM STATUS</div><h2>Room readings</h2>
+<section class="panel" aria-label="Room climate log" style="display:none"><div class="living-window"><i></i><i></i><i></i></div><div class="living-wall-art"><span>R</span></div><div class="living-lamp"><i></i></div><div class="living-plant"><i></i><b></b><em></em></div><div class="living-sofa"><i></i><b></b><em></em></div><div class="living-table"><i></i></div><div class="living-floor"></div><div class="living-caption"><span>THE FAMILY LOUNGE</span><strong>Warmth lives here.</strong><small>Illustrated home scene · climate readings remain manual</small></div></section>
 <h2>Room climate log</h2>
 <section class="panel">
 <div class="row"><div class="field"><label>Room</label><input id="room" placeholder="Living room"></div><div class="field"><label>Temperature (°C)</label><input id="temp" type="number" step="0.1" placeholder="21.5"></div></div>
@@ -391,20 +400,20 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <div class="note">Manual readings only. Live sensors, automatic alerts and heating control are not connected.</div>
 </section>
 <section class="panel"><h3>Latest room readings</h3><div id="homeList" class="empty">No readings yet.</div></section>
-<section class="panel"><div class="eyebrow">Home / Daily sweep</div><h2>Four quick comfort checks</h2><div class="check-row"><span>Windows and doors checked</span><span class="pill">Manual check</span></div><div class="check-row"><span>Heating and ventilation balanced</span><span class="pill">Manual check</span></div><div class="check-row"><span>Kitchen surfaces and appliances safe</span><span class="pill">Manual check</span></div><div class="check-row"><span>Lights and unused devices switched off</span><span class="pill">Manual check</span></div><p class="note">These are reminders only. Renaissance does not inspect locks, appliances or security devices.</p></section>
+
 </div>
 <div class="tab" id="pantry"><div class="scene-ribbon" id="ribbon-pantry"><span><i class="live-dot"></i>THE SUPPLY NETWORK · PROVISIONS</span><span>◆ R26</span></div>
-<div class="eyebrow">Household / Provisions</div><h2>Know what you have.</h2><p class="lead">Track quantities, expiry dates and shopping needs. Keep food moving before it goes to waste.</p>
+<div class="eyebrow">Household / Provisions</div><h2>Inventory & shopping list</h2>
 <section class="panel">
 <div class="row"><div class="field"><label>Item</label><input id="itemName" placeholder="Milk, eggs, rice…"></div><div class="field"><label>Quantity</label><input id="itemQty" placeholder="2 packs / low / plenty"></div></div>
 <div class="row"><div class="field"><label>Expiry date (optional)</label><input id="itemExpiry" type="date"></div><div class="field"><label>Status</label><select id="itemStatus"><option>In stock</option><option>Running low</option><option>Shopping list</option></select></div></div>
 <button class="btn" onclick="addStock()">Add provision</button>
 </section>
 <section class="panel"><h3>Pantry inventory</h3><div id="stockList" class="empty">No provisions recorded yet.</div></section>
-<section class="panel"><div class="eyebrow">Supply intelligence</div><h2>Keep the essentials moving</h2><div class="feature-grid"><div class="feature-card"><b>🥚 Fresh basics</b><span>Eggs · milk · yoghurt · fresh fruit</span></div><div class="feature-card"><b>🍚 Pantry staples</b><span>Rice · pasta · lentils · olive oil</span></div><div class="feature-card"><b>🧼 Home essentials</b><span>Dish soap · laundry detergent · paper goods</span></div></div><p class="note">Suggested categories only—not a claim about what is currently in your cupboards. Use the inventory above to record real stock.</p></section>
+
 </div>
 <div class="tab" id="calendar"><div class="scene-ribbon" id="ribbon-calendar"><span><i class="live-dot"></i>THE TIMELINE · MOMENTS THAT MATTER</span><span>◆ R26</span></div>
-<div class="eyebrow">Family / Time</div><h2>Dates worth remembering.</h2>
+<div class="eyebrow">CALENDAR · FAMILY & APPOINTMENTS</div><h2>Upcoming dates</h2>
 <section class="panel">
 <div class="row"><div class="field"><label>Date</label><input id="eventDate" type="date"></div><div class="field"><label>Event or reminder</label><input id="eventTitle" placeholder="Birthday, appointment…"></div></div>
 <div class="row"><div class="field"><label>Who / category</label><input id="eventWho" placeholder="Family, school, work…"></div><div class="field"><label>Importance</label><select id="eventPriority"><option>Normal</option><option>Important</option><option>Very important</option></select></div></div><div class="quick-people"><span class="muted">Quick assign:</span><button type="button" onclick="setEventWho('Papa')">Papa</button><button type="button" onclick="setEventWho('Mehdi')">Mehdi</button><button type="button" onclick="setEventWho('Maman')">Maman</button><button type="button" onclick="setEventWho('Nour')">Nour</button><button type="button" onclick="setEventWho('Everyone')">Everyone</button></div>
@@ -415,7 +424,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 
 </div>
 <div class="tab" id="kitchen"><div class="scene-ribbon" id="ribbon-kitchen"><span><i class="live-dot"></i>THE KITCHEN · EVERYDAY WELLBEING</span><span>◆ R26</span></div>
-<div class="eyebrow">Kitchen / Everyday wellbeing</div><h2>Make something good.</h2>
+<div class="eyebrow">KITCHEN · MEAL PLANNER</div><h2>Meal suggestion</h2>
 <section class="panel">
 <label>Ingredients available</label><textarea id="ingredients" placeholder="e.g. halal chicken, eggs, tuna, rice, tomatoes, courgettes, lentils…"></textarea>
 <div class="row"><div class="field"><label>Meal type</label><select id="mealType"><option>Any meal</option><option>Quick dinner</option><option>High protein</option><option>Light meal</option><option>Family meal</option></select></div><div class="field"><label>Time available</label><select id="mealTime"><option>30 minutes</option><option>15 minutes</option><option>45 minutes</option><option>60 minutes</option></select></div></div>
@@ -425,9 +434,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 
 </div>
 <div class="tab" id="fitness"><div class="scene-ribbon" id="ribbon-fitness"><span><i class="live-dot"></i>THE ENERGY DECK · FITNESS</span><span>◆ R26</span></div>
-<div class="eyebrow">Fitness / Consistency</div><h2>Small actions. Strong habits.</h2>
+<div class="eyebrow">FITNESS · WEEKLY TARGETS</div><h2>Training progress</h2>
 <section class="panel">
-<div class="row"><div class="field"><label>Weekly target (sessions)</label><input id="gymGoal" type="number" min="1" max="7" value="3"></div><div class="field"><label>Completed this week</label><input id="gymDone" type="number" min="0" max="7" value="0"></div></div>
+<div class="row"><div class="field"><label>Papa · completed / 3</label><input id="gymPapaDone" type="number" min="0" max="3" value="0"></div><div class="field"><label>Maman · completed / 3</label><input id="gymMamanDone" type="number" min="0" max="3" value="0"></div></div>
 <button class="btn" onclick="saveFitness()">Update fitness week</button><div id="fitnessResult" class="item muted">Set your target and update your progress.</div>
 </section>
 <div class="note">Manual tracking; no Apple Health connection.</div>
@@ -441,7 +450,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <section class="panel"><div class="eyebrow">Match-day experience</div><h2>Bring the family together</h2><p class="muted">A match reminder can be added to the shared Renaissance family calendar. The live countdown, confirmed kick-off, opponent history and match soundtrack will be enabled as the match-data connection is completed.</p><button class="btn" onclick="showTab('calendar')">Open family calendar</button></section>
 </div>
 <div class="tab" id="briefing"><div class="scene-ribbon" id="ribbon-briefing"><span><i class="live-dot"></i>THE DAILY TRANSMISSION · BRIEFING</span><span>◆ R26</span></div>
-<div class="eyebrow">Daily / Briefing</div><h2>Your household at a glance.</h2><p class="lead">A locally generated summary of the information entered into this device.</p>
+<div class="eyebrow">BRIEFING · DATA SUMMARY</div><h2>Household report</h2>
 <section class="panel"><button class="btn" onclick="renderAll()">Refresh briefing</button><div id="briefingText" class="item muted"></div></section>
 </div>
 <div class="tab" id="backup"><div class="scene-ribbon" id="ribbon-backup"><span><i class="live-dot"></i>SYSTEM VAULT · DATA & PRIVACY</span><span>◆ R26</span></div>
@@ -502,9 +511,11 @@ for(i=0;i<p.length;i++){
 }
 putHTML('pantryWatch',alerts.slice(0,2).join('')||'No stock alerts');
 try{fitness=JSON.parse(localStorage.getItem('ren_fitness')||'{}')}catch(e){fitness={}}
-var fd=parseInt(fitness.done,10);if(isNaN(fd))fd=0;var fg=parseInt(fitness.goal,10);if(isNaN(fg)||fg<1)fg=3;
-putText('fitnessOverview',fd+'/'+fg);
-putText('fitnessOverviewDetail','Weekly target: 3 sessions each for Papa and Maman');
+var pd=fitness.papa&&parseInt(fitness.papa.done,10);var md=fitness.maman&&parseInt(fitness.maman.done,10);
+if(isNaN(pd)){pd=parseInt(fitness.done,10);if(isNaN(pd))pd=0}
+if(isNaN(md))md=0;
+putText('fitnessOverview','P '+pd+'/3 · M '+md+'/3');
+putText('fitnessOverviewDetail','Papa and Maman · 3 sessions each');
 if(!attention.length)attention.push('No urgent items');
 putText('attentionCount',attention[0]==='No urgent items'?0:attention.length);
 putHTML('attentionList',attention.slice(0,2).map(function(x){return '<div class="item">'+esc(x)+'</div>'}).join(''));
@@ -512,7 +523,14 @@ putHTML('attentionList',attention.slice(0,2).map(function(x){return '<div class=
 window.renderAll=function(){renderLists();renderOverview();renderBriefing()};
 function renderBriefing(){var f=get('family'),h=get('home'),p=get('provisions'),c=get('calendar'),lines=[],i;lines.push('Renaissance local briefing · '+stamp());lines.push('Family updates recorded: '+f.length+'.');lines.push('Room readings recorded: '+h.length+'.');lines.push('Provisions tracked: '+p.length+'.');lines.push('Calendar entries: '+c.length+'.');for(i=0;i<c.length;i++){if(c[i].dateValue)lines.push('Calendar: '+dateLabel(c[i].dateValue)+' — '+(c[i].title||c[i].text));}document.getElementById('briefingText').innerHTML=esc(lines.join('\\n')).replace(/\\n/g,'<br>')}
 window.suggestMeal=function(){var s=document.getElementById('ingredients').value.toLowerCase(),type=document.getElementById('mealType').value,time=document.getElementById('mealTime').value,r='Build a balanced plate: a protein source, plenty of vegetables and a moderate portion of rice, potatoes or whole grains. Add lemon, herbs and spices for flavour.';if(s.indexOf('chicken')>=0)r='Lemon-herb chicken bowl: season halal chicken with garlic, paprika, cumin and lemon. Pan-cook or grill, then serve with rice and chopped tomatoes, cucumber or courgettes.';else if(s.indexOf('tuna')>=0)r='Tuna and egg power salad: combine tuna, boiled eggs, tomatoes and crunchy vegetables. Add lemon, olive oil and herbs; serve with potatoes or whole-grain bread.';else if(s.indexOf('egg')>=0)r='Vegetable omelette: cook eggs with the vegetables available, add herbs and serve with a fresh side salad.';else if(s.indexOf('lentil')>=0)r='Comforting lentil bowl: simmer lentils with onion, tomato, cumin and paprika. Serve with vegetables and a spoon of yoghurt if you like.';else if(s.indexOf('salmon')>=0||s.indexOf('fish')>=0)r='Herb fish plate: bake or pan-cook the fish with lemon, garlic and herbs. Add vegetables and a portion of rice or potatoes.';r+=' Suggested for: '+type+' · Time available: '+time+'.';document.getElementById('mealResult').innerHTML=esc(r)};
-window.saveFitness=function(){var g=parseInt(document.getElementById('gymGoal').value,10),d=parseInt(document.getElementById('gymDone').value,10);if(isNaN(g)||g<1||g>7||isNaN(d)||d<0||d>7){alert('Enter a weekly target from 1 to 7 and completed sessions from 0 to 7.');return}var pct=Math.min(100,Math.round(d/g*100)),r='Completed '+d+' of '+g+' planned sessions. '+(d>=g?'Weekly target achieved — excellent consistency.':(g-d)+' session(s) remain to reach the target.');localStorage.setItem('ren_fitness',JSON.stringify({goal:g,done:d,week:new Date().getFullYear()}));document.getElementById('fitnessResult').innerHTML=esc(r)+'<div class="progress"><span style="width:'+pct+'%"></span></div><span class="tag">'+pct+'% of target</span>'};
+window.saveFitness=function(){
+var pd=parseInt(document.getElementById('gymPapaDone').value,10),md=parseInt(document.getElementById('gymMamanDone').value,10);
+if(isNaN(pd)||pd<0||pd>3||isNaN(md)||md<0||md>3){alert('Enter completed sessions from 0 to 3 for each person.');return}
+var data={papa:{goal:3,done:pd},maman:{goal:3,done:md},week:(function(){var n=new Date();return n.getFullYear()+'-'+n.getWeek?.()||n.getFullYear()+'-'+Math.ceil((((n-new Date(n.getFullYear(),0,1))/86400000)+new Date(n.getFullYear(),0,1).getDay()+1)/7)})()};
+localStorage.setItem('ren_fitness',JSON.stringify(data));
+document.getElementById('fitnessResult').innerHTML='Papa: '+pd+'/3 sessions · Maman: '+md+'/3 sessions. '+(pd===3&&md===3?'Both weekly targets achieved.':'Progress saved.');
+renderOverview();
+};
 window.makeBackup=function(){var data={product:'Renaissance 2026',version:2,created:stamp(),family:get('family'),home:get('home'),provisions:get('provisions'),calendar:get('calendar'),fitness:localStorage.getItem('ren_fitness')};document.getElementById('backupText').value=JSON.stringify(data);document.getElementById('backupText').focus();document.getElementById('backupText').select();alert('Backup generated. Copy the selected text and keep it somewhere private.')};
 window.restoreBackup=function(){var raw=document.getElementById('restoreText').value;if(!raw){alert('Paste your backup first.');return}try{var d=JSON.parse(raw);if(d.product!=='Renaissance 2026'){alert('This does not look like a Renaissance backup.');return}if(!confirm('Restore this backup? Current records will be replaced.'))return;put('family',d.family||[]);put('home',d.home||[]);put('provisions',d.provisions||[]);put('calendar',d.calendar||[]);if(d.fitness)localStorage.setItem('ren_fitness',d.fitness);renderAll();alert('Backup restored.')}catch(e){alert('Backup could not be read. Check that the full text was copied.')}};
 var audioCtx=null;window.renSoundOn=false;
