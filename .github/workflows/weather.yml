@@ -1,6 +1,10 @@
 name: Refresh Renaissance weather
 
 on:
+  push:
+    paths:
+      - '.github/workflows/weather.yml'
+      - 'index.html'
   workflow_dispatch:
   schedule:
     - cron: "17 */3 * * *"
