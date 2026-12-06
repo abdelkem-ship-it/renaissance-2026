@@ -217,6 +217,13 @@ body.scene-backup #cosmos{background:radial-gradient(ellipse at 25% 35%,rgba(115
 .quick-people{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 14px}
 .quick-people button{padding:7px 10px;border-radius:18px;border:1px solid rgba(139,222,247,.25);background:rgba(44,103,128,.2);color:#c9f3ff;font-size:11px}
 @media(max-width:520px){.weather-reading{gap:10px}#weatherTemp{font-size:48px}.living-scene{height:250px}.avatar-art{transform:scale(.92);transform-origin:bottom center}}
+
+/* Morocco match centre */
+body.scene-morocco #cosmos{background:radial-gradient(ellipse at 18% 25%,rgba(34,220,145,.24),transparent 38%),radial-gradient(ellipse at 82% 72%,rgba(220,35,75,.2),transparent 42%),linear-gradient(145deg,#041a18,#092d2a 52%,#090b18)}
+.morocco-hero{position:relative;overflow:hidden;padding:25px 22px;border-radius:20px;border:1px solid rgba(111,255,190,.28);background:linear-gradient(125deg,rgba(4,44,37,.96),rgba(8,20,37,.93) 58%,rgba(70,12,34,.84));box-shadow:0 18px 55px rgba(0,0,0,.32);margin:14px 0}
+.morocco-hero:after{content:'✦';position:absolute;right:26px;top:10px;font-size:110px;color:rgba(255,255,255,.045);animation:orbitSpin 26s linear infinite}
+.morocco-kicker{font-size:10px;letter-spacing:2.5px;color:#8effc2;text-transform:uppercase}.morocco-title{font-size:30px;font-weight:800;letter-spacing:1px;margin:9px 0;color:#fff}.morocco-next{font-size:22px;font-weight:700;margin:14px 0 6px}.morocco-meta{font-size:12px;color:#c5ded9;line-height:1.8}.morocco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.morocco-stat{padding:13px;border:1px solid rgba(134,240,190,.17);border-radius:14px;background:rgba(7,30,34,.72)}.morocco-stat b{display:block;font-size:23px;color:#a1ffd0}.morocco-stat span{font-size:10px;color:#b8c9c7;letter-spacing:1px;text-transform:uppercase}.morocco-results{width:100%;border-collapse:collapse;font-size:12px}.morocco-results td{padding:10px 7px;border-bottom:1px solid rgba(150,210,210,.12)}.morocco-results .win{color:#8effbd;font-weight:bold}.morocco-results .draw{color:#ffe09a;font-weight:bold}.morocco-note{font-size:11px;color:#9fb8b5;line-height:1.7}.morocco-pill{display:inline-block;padding:5px 9px;border-radius:20px;background:rgba(40,190,120,.15);border:1px solid rgba(130,255,190,.25);color:#9dffcb;font-size:10px;letter-spacing:1px}
+@media(max-width:520px){.morocco-grid{grid-template-columns:repeat(3,1fr)}.morocco-title{font-size:25px}.morocco-hero{padding:19px 15px}}
 </style>
 </head>
 <body>
@@ -229,7 +236,7 @@ body.scene-backup #cosmos{background:radial-gradient(ellipse at 25% 35%,rgba(115
 <div class="sub">One calm place for the people, plans and rhythms that make a home.</div>
 <div class="clockline" id="clock">Loading local time…</div><button id="soundControl" type="button">SOUND: OFF</button>
 <nav id="nav">
-<button class="active" data-tab="overview">◈ Overview</button><button data-tab="family">♡ Family</button><button data-tab="home">⌂ Home</button><button data-tab="pantry">▤ Provisions</button><button data-tab="calendar">◷ Calendar</button><button data-tab="kitchen">✦ Kitchen</button><button data-tab="fitness">↗ Fitness</button><button data-tab="briefing">☼ Briefing</button><button data-tab="backup">⚙ Backup</button>
+<button class="active" data-tab="overview">◈ Overview</button><button data-tab="family">♡ Family</button><button data-tab="home">⌂ Home</button><button data-tab="pantry">▤ Provisions</button><button data-tab="calendar">◷ Calendar</button><button data-tab="kitchen">✦ Kitchen</button><button data-tab="fitness">↗ Fitness</button><button data-tab="morocco">🇲🇦 Morocco</button><button data-tab="briefing">☼ Briefing</button><button data-tab="backup">⚙ Backup</button>
 </nav>
 </header>
 <main>
@@ -319,6 +326,13 @@ body.scene-backup #cosmos{background:radial-gradient(ellipse at 25% 35%,rgba(115
 <button class="btn" onclick="saveFitness()">Update fitness week</button><div id="fitnessResult" class="item muted">Set your target and update your progress.</div>
 </section>
 <div class="note">This is a manual tracker. It does not read Apple Health or a gym app.</div>
+</div>
+<div class="tab" id="morocco"><div class="scene-ribbon"><span><i class="live-dot"></i>THE ATLAS LIONS · MATCH CENTRE</span><span>◆ MOROCCO</span></div>
+<div class="morocco-hero"><div class="morocco-kicker">Morocco national team · Men</div><div class="morocco-title">DIMA MAGHRIB 🇲🇦</div><div class="morocco-pill">NEXT FIXTURE · SCHEDULE SNAPSHOT</div><div class="morocco-next">Morocco vs Lesotho</div><div class="morocco-meta">Wednesday 24 March 2027 · 2027 Africa Cup of Nations qualification<br>Venue: Morocco · Kick-off: To be confirmed</div><p class="morocco-note">Fixture details can change. Renaissance will show a confirmed kick-off and venue when the federation publishes them.</p></div>
+<div class="morocco-grid"><div class="morocco-stat"><b>2</b><span>AFCON titles*</span></div><div class="morocco-stat"><b>W W D</b><span>Recent form</span></div><div class="morocco-stat"><b>6th*</b><span>FIFA rank snapshot</span></div></div>
+<section class="panel"><div class="eyebrow">Latest international results</div><h2>Recent battles</h2><table class="morocco-results"><tr><td>17 Nov 2026</td><td>Niger</td><td class="win">WIN 1–0</td></tr><tr><td>13 Nov 2026</td><td>Niger</td><td class="win">WIN 5–1</td></tr><tr><td>04 Oct 2026</td><td>Mali</td><td class="draw">DRAW 1–1</td></tr><tr><td>29 Sep 2026</td><td>Lesotho</td><td class="win">WIN 2–0</td></tr><tr><td>25 Sep 2026</td><td>Gabon</td><td class="win">WIN 2–0</td></tr></table><p class="morocco-note">Results are the latest published senior men's internationals in the schedule snapshot.</p></section>
+<section class="panel"><div class="eyebrow">Historical record</div><h2>Morocco through the years</h2><p class="lead">The match centre will build opponent-by-opponent head-to-head records as verified match data is added.</p><div class="morocco-grid"><div class="morocco-stat"><b>1976</b><span>AFCON champions</span></div><div class="morocco-stat"><b>2025</b><span>AFCON champions*</span></div><div class="morocco-stat"><b>7</b><span>World Cup appearances*</span></div></div><p class="morocco-note">*Historical totals and ranking are source snapshots, not live feeds. Detailed head-to-head totals should be verified against the official match archive before being treated as definitive.</p></section>
+<section class="panel"><div class="eyebrow">Match-day experience</div><h2>Bring the family together</h2><p class="muted">A match reminder can be added to the shared Renaissance family calendar. The live countdown, confirmed kick-off, opponent history and match soundtrack will be enabled as the match-data connection is completed.</p><button class="btn" onclick="showTab('calendar')">Open family calendar</button></section>
 </div>
 <div class="tab" id="briefing"><div class="scene-ribbon" id="ribbon-briefing"><span><i class="live-dot"></i>THE DAILY TRANSMISSION · BRIEFING</span><span>◆ R26</span></div>
 <div class="eyebrow">Daily / Briefing</div><h2>Your household at a glance.</h2><p class="lead">A locally generated summary of the information entered into this device.</p>
