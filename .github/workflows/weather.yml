@@ -1,0 +1,55 @@
+name: Refresh Renaissance weather
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */3 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-weather:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Renaissance
+        uses: actions/checkout@v4
+      - name: Fetch weather for Aubange
+        run: |
+          python3 - <<'PY'
+          import json, urllib.parse, urllib.request, datetime
+          place = "Aubange"
+          q = urllib.parse.urlencode({"name": place, "count": 1, "language": "en", "format": "json"})
+          with urllib.request.urlopen("https://geocoding-api.open-meteo.com/v1/search?" + q, timeout=20) as r:
+              geo = json.load(r)
+          if not geo.get("results"):
+              raise SystemExit("Geocoding returned no match for " + place)
+          p = geo["results"][0]
+          params = {
+              "latitude": p["latitude"], "longitude": p["longitude"],
+              "current": "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m",
+              "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+              "forecast_days": 3, "timezone": "auto"
+          }
+          url = "https://api.open-meteo.com/v1/forecast?" + urllib.parse.urlencode(params)
+          with urllib.request.urlopen(url, timeout=30) as r:
+              data = json.load(r)
+          if "current" not in data:
+              raise SystemExit("Forecast response has no current conditions")
+          data["place_label"] = p["name"] + ", " + p.get("country", "Belgium")
+          data["generated_at_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          with open("weather.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+          print("Weather snapshot written for", data["place_label"])
+          PY
+      - name: Publish weather snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add weather.json
+          if git diff --cached --quiet; then
+            echo "Weather snapshot unchanged."
+          else
+            git commit -m "Refresh Renaissance weather snapshot"
+            git push
+          fi
