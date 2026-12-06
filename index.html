@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#07111f">
+<title>Renaissance 2026 — Family Command Centre</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:#07111f;color:#eaf5ff}
+body{background:radial-gradient(ellipse at 85% 0%,#123b55 0,transparent 38%),linear-gradient(145deg,#07111f,#0a1728 65%,#07111f)}
+header{padding:22px 18px 14px;border-bottom:1px solid rgba(104,220,255,.2);background:rgba(5,15,28,.8)}
+.brand{font-size:12px;letter-spacing:3px;color:#75e5ff;text-transform:uppercase}.hero{font-size:27px;font-weight:700;margin:7px 0 4px}.sub{color:#9cb5c8;font-size:13px}
+main{max-width:980px;margin:0 auto;padding:16px}
+.status{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 18px}.pill{border:1px solid rgba(105,220,255,.28);background:rgba(17,54,76,.55);border-radius:20px;padding:7px 11px;font-size:11px;color:#bcefff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}
+.tile,.panel{background:linear-gradient(145deg,rgba(18,43,65,.92),rgba(9,24,41,.94));border:1px solid rgba(103,206,244,.19);border-radius:15px;padding:15px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.tile{min-height:112px}.ico{font-size:22px}.tile h3{font-size:14px;margin:9px 0 4px}.tile p{font-size:11px;color:#9eb8ca;margin:0;line-height:1.45}
+section{margin-top:19px}.section-title{font-size:16px;margin:0 0 10px;color:#d9f6ff}.muted{color:#9eb8ca;font-size:12px;line-height:1.5}
+input,select,textarea,button{font:inherit}input,select,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid rgba(120,205,238,.28);background:#071625;color:#eaf5ff;margin:5px 0 10px}
+button{border:1px solid rgba(95,222,255,.45);border-radius:9px;background:linear-gradient(90deg,#0d617d,#117c91);color:white;padding:10px 13px;font-weight:600;cursor:pointer;margin:3px 4px 3px 0}
+button.secondary{background:#142b40}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+.entry{border-top:1px solid rgba(130,190,220,.15);padding:9px 0;font-size:13px}.entry small{color:#9eb8ca}
+nav{display:flex;gap:7px;overflow-x:auto;padding:12px 0 3px}nav button{white-space:nowrap;font-size:12px;padding:8px 11px}
+.tab{display:none}.tab.active{display:block}.metric{font-size:25px;font-weight:700;color:#80e8ff}.foot{padding:25px 4px;text-align:center;color:#718da3;font-size:10px}
+.notice{border-left:3px solid #68dfff;padding:9px 11px;background:rgba(15,62,82,.35);font-size:12px;color:#c5e8f4;border-radius:5px}
+@media(min-width:700px){.hero{font-size:34px}main{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="brand">Renaissance 2026 · Private family system</div><div class="hero">Your home. In sync.</div><div class="sub">A calm command centre for family, home, health and everyday life.</div>
+<nav id="nav">
+<button data-tab="overview">Overview</button><button data-tab="family">Family</button><button data-tab="home">Home</button><button data-tab="provisions">Provisions</button><button data-tab="calendar">Calendar</button><button data-tab="kitchen">Kitchen AI</button><button data-tab="fitness">Fitness</button><button data-tab="briefing">Briefing</button>
+</nav></header>
+<main>
+<div class="status"><span class="pill">● Prototype running</span><span class="pill">iPad legacy mode</span><span class="pill" id="clock">Local time</span><span class="pill">Data stored on this device</span></div>
+<div class="tab active" id="overview">
+<div class="grid">
+<div class="tile"><div class="ico">⌂</div><h3>Home status</h3><p>Room readings and household notes</p></div>
+<div class="tile"><div class="ico">♡</div><h3>Family</h3><p>Manual check-ins and arrival notes</p></div>
+<div class="tile"><div class="ico">▤</div><h3>Provisions</h3><p>Stock, expiry and shopping list</p></div>
+<div class="tile"><div class="ico">◷</div><h3>Calendar</h3><p>Dates and reminders</p></div>
+<div class="tile"><div class="ico">✦</div><h3>Kitchen AI</h3><p>Meal ideas from ingredients you enter</p></div>
+<div class="tile"><div class="ico">↗</div><h3>Fitness</h3><p>Weekly gym accountability</p></div>
+</div>
+<section class="panel"><h2 class="section-title">System briefing</h2><p class="notice">Renaissance is installed as a first prototype. It is not yet connected to family phones, room sensors, external calendars or live AI services. Add sample information below to test the dashboard.</p><div id="summary" class="muted" style="margin-top:12px">No entries yet. Your dashboard will update as you add information.</div></section>
+</div>
+<div class="tab" id="family"><section class="panel"><h2 class="section-title">Family presence</h2><p class="muted">Record voluntary check-ins. Automatic location tracking is not enabled; it requires each person's consent and a separate integration.</p><div class="row"><input id="person" placeholder="Family member"><select id="presence"><option>At home</option><option>Left home</option><option>On the way</option><option>Arrived safely</option></select></div><input id="presenceNote" placeholder="Optional note"><button onclick="addEntry('family')">Save check-in</button><div id="familyList"></div></section></div>
+<div class="tab" id="home"><section class="panel"><h2 class="section-title">Room climate log</h2><p class="muted">Manual readings for now. Live temperature alerts need compatible Wi-Fi sensors and integration.</p><div class="row"><input id="room" placeholder="Room (e.g. Living room)"><input id="temp" type="number" step="0.1" placeholder="Temperature °C"></div><button onclick="addEntry('home')">Save reading</button><div id="homeList"></div></section></div>
+<div class="tab" id="provisions"><section class="panel"><h2 class="section-title">Household provisions</h2><div class="row"><input id="item" placeholder="Item"><input id="quantity" placeholder="Quantity / status"></div><input id="expiry" placeholder="Expiry date (optional, e.g. 2026-12-20)"><button onclick="addEntry('provisions')">Add provision</button><div id="provisionsList"></div></section></div>
+<div class="tab" id="calendar"><section class="panel"><h2 class="section-title">Family calendar</h2><div class="row"><input id="eventDate" type="date"><input id="eventTitle" placeholder="Birthday, appointment, reminder..."></div><button onclick="addEntry('calendar')">Add event</button><div id="calendarList"></div></section></div>
+<div class="tab" id="kitchen"><section class="panel"><h2 class="section-title">Kitchen assistant</h2><p class="muted">Enter available ingredients to get a simple meal suggestion. This first version uses a local rule-based suggestion, not a live AI connection.</p><textarea id="ingredients" rows="3" placeholder="e.g. chicken, eggs, tuna, rice, tomatoes, courgettes"></textarea><button onclick="suggestMeal()">Suggest a meal</button><div id="mealResult" class="entry"></div></section></div>
+<div class="tab" id="fitness"><section class="panel"><h2 class="section-title">Gym accountability</h2><div class="row"><input id="gymGoal" type="number" min="1" max="7" value="3" placeholder="Weekly target"><input id="gymDone" type="number" min="0" max="7" value="0" placeholder="Sessions completed"></div><button onclick="saveFitness()">Update week</button><div id="fitnessResult" class="entry"></div></section></div>
+<div class="tab" id="briefing"><section class="panel"><h2 class="section-title">Daily family briefing</h2><p class="muted">A summary of information entered into this device. It does not yet read your messages, calendar or connected smart-home devices.</p><button onclick="renderSummary()">Refresh briefing</button><div id="briefingText" class="entry"></div></section></div>
+<div class="foot">RENAISSANCE 2026 · Prototype 0.1 · Private device storage · Built for legacy Safari</div>
+</main>
+<script>
+(function(){
+var keys=['family','home','provisions','calendar'];
+function read(k){try{return JSON.parse(localStorage.getItem('ren_'+k)||'[]')}catch(e){return []}}
+function write(k,a){try{localStorage.setItem('ren_'+k,JSON.stringify(a))}catch(e){alert('Storage is unavailable in this browser.')}} 
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function draw(k){var el=document.getElementById(k+'List');if(!el)return;var a=read(k);el.innerHTML='';for(var i=a.length-1;i>=0;i--){var d=document.createElement('div');d.className='entry';d.innerHTML=esc(a[i].text)+'<br><small>'+esc(a[i].date)+'</small>';el.appendChild(d)}}
+window.addEntry=function(k){var text='',v=function(id){return document.getElementById(id).value};if(k==='family'){if(!v('person')){alert('Enter a family member');return}text=v('person')+' — '+v('presence')+(v('presenceNote')?' · '+v('presenceNote'):'')}if(k==='home'){if(!v('room')||!v('temp')){alert('Enter a room and temperature');return}text=v('room')+' — '+v('temp')+' °C'}if(k==='provisions'){if(!v('item')){alert('Enter an item');return}text=v('item')+' — '+v('quantity')+(v('expiry')?' · expiry '+v('expiry'):'')}if(k==='calendar'){if(!v('eventTitle')){alert('Enter an event');return}text=(v('eventDate')?v('eventDate')+' — ':'')+v('eventTitle')}var a=read(k);a.push({text:text,date:new Date().toLocaleString()});write(k,a);draw(k);renderSummary()};
+window.suggestMeal=function(){var s=document.getElementById('ingredients').value.toLowerCase(),r='Try a balanced bowl: combine a protein you have with vegetables and rice or another whole grain. Add herbs, lemon and olive oil.';if(s.indexOf('chicken')>=0)r='Grilled chicken with the vegetables you listed, served with rice. Season with garlic, lemon, paprika and herbs.';else if(s.indexOf('tuna')>=0)r='Tuna and egg salad with tomatoes and any vegetables available; serve with whole-grain bread or potatoes.';else if(s.indexOf('egg')>=0)r='Vegetable omelette with a side salad. Add herbs and a little cheese if available.';document.getElementById('mealResult').innerHTML=esc(r)};
+window.saveFitness=function(){var g=parseInt(document.getElementById('gymGoal').value,10)||3,d=parseInt(document.getElementById('gymDone').value,10)||0;var missed=Math.max(0,g-d);localStorage.setItem('ren_fitness',JSON.stringify({goal:g,done:d,missed:missed}));document.getElementById('fitnessResult').innerHTML='Completed: <b>'+d+'</b> / '+g+' sessions. Missed target by: <b>'+missed+'</b> session(s).'};
+window.renderSummary=function(){var total=0;for(var i=0;i<keys.length;i++)total+=read(keys[i]).length;var f=JSON.parse(localStorage.getItem('ren_fitness')||'null');var s=total+' saved household entries across family, room readings, provisions and calendar.';if(f)s+=' Gym this week: '+f.done+'/'+f.goal+' sessions; '+f.missed+' missed.';document.getElementById('summary').innerHTML=esc(s);document.getElementById('briefingText').innerHTML=esc(s);};
+var nav=document.getElementById('nav');nav.onclick=function(e){var t=e.target;if(t.tagName!=='BUTTON')return;var id=t.getAttribute('data-tab');var tabs=document.getElementsByClassName('tab');for(var i=0;i<tabs.length;i++)tabs[i].className='tab'+(tabs[i].id===id?' active':'')};
+for(var j=0;j<keys.length;j++)draw(keys[j]);renderSummary();var c=document.getElementById('clock');function tick(){c.innerHTML=new Date().toLocaleString()}tick();setInterval(tick,60000);
+})();
+</script>
+</body></html>
