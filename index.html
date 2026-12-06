@@ -297,6 +297,36 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .family-stage .real-family-banner{margin-top:16px}
 @media(min-width:700px){.real-family-banner img{max-height:430px;object-fit:contain;background:#030914}}
 
+
+/* Compact colour-coded household command dashboard */
+.overview-head{display:flex;align-items:stretch;justify-content:space-between;gap:12px;margin:12px 0}
+.overview-title{font-size:clamp(20px,3vw,30px);font-weight:800;letter-spacing:-.7px;color:#f5f7fb}
+.overview-sub{font-size:11px;color:#9eb4c5;margin-top:4px}
+.overview-weather{min-width:126px;max-width:185px;padding:9px 12px;border:1px solid rgba(57,198,231,.5);border-radius:13px;background:rgba(4,26,44,.92);display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px}
+.overview-weather #weatherSymbol{grid-row:span 2;font-size:26px;color:#65dff4}
+.overview-weather #weatherTemp{font-size:23px;color:#fff}
+.overview-weather #weatherSummary{font-size:10px;color:#9ddded}
+.weather-mini-status{grid-column:1/3;font-size:9px;color:#8da8b9;margin-top:4px}
+.overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:8px 0}
+.overview-card{min-width:0;min-height:112px;padding:12px;border-radius:14px;background:linear-gradient(145deg,rgba(13,32,51,.98),rgba(4,14,26,.98));border:1px solid rgba(142,171,192,.25);box-shadow:0 8px 20px rgba(0,0,0,.2);overflow:hidden}
+.ov-label{font-size:9px;letter-spacing:1.6px;font-weight:800;margin-bottom:5px}
+.ov-value{font-size:27px;font-weight:800;line-height:1.15;color:#f7fbff;font-variant-numeric:tabular-nums}
+.ov-caption{font-size:10px;color:#aabfce;margin-top:2px}
+.ov-detail{font-size:10px;line-height:1.45;color:#d0dce5;margin-top:8px;overflow-wrap:anywhere}
+.ov-detail .item{padding:4px 0;margin:0;border:0;border-top:1px solid rgba(255,255,255,.07);font-size:10px}
+.subject-family{border-top:3px solid #e6bd70}.subject-family .ov-label{color:#e6bd70}
+.subject-home{border-top:3px solid #35c9e8}.subject-home .ov-label{color:#35c9e8}
+.subject-stock{border-top:3px solid #f0a34a}.subject-stock .ov-label{color:#f0a34a}
+.subject-calendar{border-top:3px solid #a78bfa}.subject-calendar .ov-label{color:#b69bff}
+.subject-fitness{border-top:3px solid #4d9fff}.subject-fitness .ov-label{color:#66adff}
+.subject-alert{border-top:3px solid #ef626b}.subject-alert .ov-label{color:#ff737b}
+.overview-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;color:#8098aa;font-size:9px;margin:8px 2px}
+.overview-weather-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px;padding:8px 10px;border:1px solid rgba(55,195,226,.18);border-radius:11px;background:rgba(4,15,28,.72)}
+.overview-weather-tools input{max-width:140px;padding:7px;font-size:10px;margin:0}
+.overview-weather-tools .btn{font-size:9px;padding:7px 9px;margin:0}
+.overview-weather-tools .weather-forecast{flex-basis:100%;font-size:10px;margin-top:3px}
+@media(max-width:680px){.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.overview-card{min-height:108px;padding:10px}.overview-head{gap:7px}.overview-weather{min-width:112px}.overview-foot{font-size:8px}}
+
 </style>
 </head>
 <body>
@@ -313,22 +343,19 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 </nav>
 </header>
 <main>
-<div class="tab active" id="overview"><div class="scene-ribbon" id="ribbon-overview"><span><i class="live-dot"></i>THE FAMILY UNIVERSE · COMMAND DECK</span><span>◆ R26</span></div>
-<div class="command-hero"><div class="hero-kicker">Renaissance intelligence · private family edition</div><div class="hero-title" id="welcome">Your home. In sync.</div><div class="hero-copy" id="todayLine">One connected view of the people, plans and rhythms that make your home.</div><div class="hero-status">◆ SYSTEM ONLINE · LEGACY SAFARI MODE</div></div><div class="real-family-banner"><img src="family-portrait.svg" alt="Papa, Mehdi, Maman and Nour together"><div class="real-family-caption">Papa · Mehdi · Maman · Nour — Our Family, Our Home, Our Life</div></div>
-<section class="weather-panel panel"><div class="weather-top"><div><div class="eyebrow">Outside / Live conditions</div><h2>Weather around home</h2><div class="muted" id="weatherStatus">Location is only used after you choose to share it.</div></div><div class="weather-symbol" id="weatherSymbol">☼</div></div><div class="weather-reading"><span id="weatherTemp">—°</span><div><strong id="weatherSummary">Ready when you are</strong><div class="muted" id="weatherDetails">Temperature · wind · rain</div></div></div><div class="weather-forecast" id="weatherForecast"><span>Today's forecast will appear here.</span></div><div class="weather-place-row"><input id="weatherPlace" type="text" value="" placeholder="Enter town or postcode (e.g. Aubange, Luxembourg)" autocapitalize="words"></div><div id="weatherFallback"></div><div class="weather-actions"><button class="btn" type="button" onclick="window.loadWeatherForPlace()">GET WEATHER FOR THIS PLACE</button><button class="btn" type="button" onclick="window.loadRenaissanceWeather()">USE DEVICE LOCATION</button></div><div class="note">Older Safari workaround: enter a town manually if GPS fails. The place is sent to Open-Meteo for geocoding; its coordinates are then used for the forecast.</div></section>
-<div class="eyebrow">Command centre / Today</div>
-<h2>Household overview</h2>
-<p class="lead">Your household at a glance.</p>
-<div class="tiles">
-<div class="tile"><div class="symbol">♡</div><div class="value" id="familyCount">0</div><h3>Family updates</h3><div class="hint">Latest check-ins recorded</div></div>
-<div class="tile"><div class="symbol">⌂</div><div class="value" id="roomCount">0</div><h3>Room readings</h3><div class="hint">Temperature logs saved</div></div>
-<div class="tile"><div class="symbol">▤</div><div class="value" id="stockCount">0</div><h3>Provisions</h3><div class="hint">Items in your household list</div></div>
-<div class="tile"><div class="symbol">◷</div><div class="value" id="eventCount">0</div><h3>Upcoming plans</h3><div class="hint">Events in the next 7 days</div></div>
+<div class="tab active" id="overview">
+<div class="scene-ribbon" id="ribbon-overview"><span><i class="live-dot"></i>RENAISSANCE · HOUSEHOLD STATUS</span><span id="overviewDate">TODAY</span></div>
+<div class="overview-head"><div><div class="eyebrow">HOME COMMAND</div><div class="overview-title" id="welcome">Household overview</div><div class="overview-sub" id="todayLine">Local household data</div></div><div class="overview-weather"><span id="weatherSymbol">☼</span><strong id="weatherTemp">—°</strong><small id="weatherSummary">Weather pending</small><span id="weatherStatus" class="weather-mini-status">Waiting for update</span></div></div>
+<div class="overview-grid">
+<section class="overview-card subject-family"><div class="ov-label">FAMILY</div><div class="ov-value" id="familyCount">0</div><div class="ov-caption">Recorded check-ins</div><div id="pulse" class="ov-detail">No check-ins recorded</div></section>
+<section class="overview-card subject-home"><div class="ov-label">HOME</div><div class="ov-value" id="roomCount">0</div><div class="ov-caption">Manual room readings</div><div id="homePulse" class="ov-detail">No room readings</div></section>
+<section class="overview-card subject-stock"><div class="ov-label">PROVISIONS</div><div class="ov-value" id="stockCount">0</div><div class="ov-caption">Items tracked</div><div id="pantryWatch" class="ov-detail">No stock alerts</div></section>
+<section class="overview-card subject-calendar"><div class="ov-label">NEXT 7 DAYS</div><div class="ov-value" id="eventCount">0</div><div class="ov-caption">Upcoming events</div><div id="upcoming" class="ov-detail">No upcoming events</div></section>
+<section class="overview-card subject-fitness"><div class="ov-label">FITNESS · PAPA & MAMAN</div><div class="ov-value" id="fitnessOverview">0/3</div><div class="ov-caption">Sessions this week</div><div id="fitnessOverviewDetail" class="ov-detail">Target: 3 each</div></section>
+<section class="overview-card subject-alert"><div class="ov-label">ATTENTION</div><div class="ov-value" id="attentionCount">0</div><div class="ov-caption">Items requiring action</div><div id="attentionList" class="ov-detail">No active alerts</div></section>
 </div>
-<section class="panel"><div class="eyebrow">Your daily signal</div><h2>Household pulse</h2><div id="pulse" class="muted">Add a few entries to bring your dashboard to life.</div></section>
-<section class="panel"><div class="eyebrow">Next on the horizon</div><h2>Coming up</h2><div id="upcoming" class="empty">No upcoming events recorded.</div></section>
-<section class="panel"><div class="eyebrow">Stay ahead</div><h2>Pantry watch</h2><div id="pantryWatch" class="empty">Your stock and expiry reminders will appear here.</div></section>
-<div class="note">Renaissance is currently a private-to-this-browser prototype. Entries are stored on this iPad, not shared automatically with other family devices.</div>
+<div class="overview-foot"><span>Gold Family · Cyan Home · Orange Provisions · Violet Calendar · Red Alerts · Blue Fitness</span><span>Local data · manual unless marked live</span></div>
+<div class="overview-weather-tools"><span id="weatherDetails">Temperature · wind · rain</span><input id="weatherPlace" type="text" value="Aubange" placeholder="Town or postcode"><button class="btn" type="button" onclick="window.loadWeatherForPlace()">Update weather</button><button class="btn secondary" type="button" onclick="window.loadRenaissanceWeather()">Use device location</button><div id="weatherFallback"></div><div id="weatherForecast" class="weather-forecast">Forecast pending</div></div>
 </div>
 <div class="tab" id="family"><div class="scene-ribbon" id="ribbon-family"><span><i class="live-dot"></i>THE PEOPLE · FAMILY SIGNAL</span><span>◆ R26</span></div>
 <section class="family-stage">
@@ -354,9 +381,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <section class="panel"><h3>Latest family updates</h3><div id="familyList" class="empty">No check-ins yet.</div></section>
 </div>
 <div class="tab" id="home"><div class="scene-ribbon" id="ribbon-home"><span><i class="live-dot"></i>THE ENVIRONMENT · HOME ATMOSPHERE</span><span>◆ R26</span></div>
-<div class="eyebrow">Home / Comfort</div><h2>Living room atmosphere</h2><p class="lead">A visual home scene for the place where your family comes together.</p>
+<div class="eyebrow">Home / Comfort</div><h2>Living room atmosphere</h2>
 <section class="living-scene panel" aria-label="Illustrated living room"><div class="living-window"><i></i><i></i><i></i></div><div class="living-wall-art"><span>R</span></div><div class="living-lamp"><i></i></div><div class="living-plant"><i></i><b></b><em></em></div><div class="living-sofa"><i></i><b></b><em></em></div><div class="living-table"><i></i></div><div class="living-floor"></div><div class="living-caption"><span>THE FAMILY LOUNGE</span><strong>Warmth lives here.</strong><small>Illustrated home scene · climate readings remain manual</small></div></section>
-<h2>Room climate log</h2><p class="lead">Build a simple picture of the home's temperature over time and spot readings that need attention.</p>
+<h2>Room climate log</h2>
 <section class="panel">
 <div class="row"><div class="field"><label>Room</label><input id="room" placeholder="Living room"></div><div class="field"><label>Temperature (°C)</label><input id="temp" type="number" step="0.1" placeholder="21.5"></div></div>
 <label>Optional note</label><input id="roomNote" placeholder="Heating on, window open…">
@@ -377,7 +404,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <section class="panel"><div class="eyebrow">Supply intelligence</div><h2>Keep the essentials moving</h2><div class="feature-grid"><div class="feature-card"><b>🥚 Fresh basics</b><span>Eggs · milk · yoghurt · fresh fruit</span></div><div class="feature-card"><b>🍚 Pantry staples</b><span>Rice · pasta · lentils · olive oil</span></div><div class="feature-card"><b>🧼 Home essentials</b><span>Dish soap · laundry detergent · paper goods</span></div></div><p class="note">Suggested categories only—not a claim about what is currently in your cupboards. Use the inventory above to record real stock.</p></section>
 </div>
 <div class="tab" id="calendar"><div class="scene-ribbon" id="ribbon-calendar"><span><i class="live-dot"></i>THE TIMELINE · MOMENTS THAT MATTER</span><span>◆ R26</span></div>
-<div class="eyebrow">Family / Time</div><h2>Dates worth remembering.</h2><p class="lead">Birthdays, appointments, school dates, travel and reminders in one list.</p>
+<div class="eyebrow">Family / Time</div><h2>Dates worth remembering.</h2>
 <section class="panel">
 <div class="row"><div class="field"><label>Date</label><input id="eventDate" type="date"></div><div class="field"><label>Event or reminder</label><input id="eventTitle" placeholder="Birthday, appointment…"></div></div>
 <div class="row"><div class="field"><label>Who / category</label><input id="eventWho" placeholder="Family, school, work…"></div><div class="field"><label>Importance</label><select id="eventPriority"><option>Normal</option><option>Important</option><option>Very important</option></select></div></div><div class="quick-people"><span class="muted">Quick assign:</span><button type="button" onclick="setEventWho('Papa')">Papa</button><button type="button" onclick="setEventWho('Mehdi')">Mehdi</button><button type="button" onclick="setEventWho('Maman')">Maman</button><button type="button" onclick="setEventWho('Nour')">Nour</button><button type="button" onclick="setEventWho('Everyone')">Everyone</button></div>
@@ -385,26 +412,26 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <div class="note">This calendar is stored locally. It does not yet sync with Apple/Google Calendar or send background notifications.</div>
 </section>
 <section class="panel"><h3>Upcoming events</h3><div id="calendarList" class="empty">No events recorded yet.</div></section>
-<section class="panel"><div class="eyebrow">Planning / Shared contribution</div><h2>What belongs on the family timeline?</h2><div class="feature-grid"><div class="feature-card"><b>🎂 Personal milestones</b><span>Birthdays, anniversaries and celebrations</span></div><div class="feature-card"><b>🎓 Study and work</b><span>Exams, deadlines, meetings and travel</span></div><div class="feature-card"><b>🏡 Household rhythm</b><span>Shopping, appointments and family plans</span></div></div><p class="note">Each person should be able to add their own dates. Shared multi-device editing still requires the family database connection.</p></section>
+
 </div>
 <div class="tab" id="kitchen"><div class="scene-ribbon" id="ribbon-kitchen"><span><i class="live-dot"></i>THE KITCHEN · EVERYDAY WELLBEING</span><span>◆ R26</span></div>
-<div class="eyebrow">Kitchen / Everyday wellbeing</div><h2>Make something good.</h2><p class="lead">A practical meal helper based on ingredients you already have.</p>
+<div class="eyebrow">Kitchen / Everyday wellbeing</div><h2>Make something good.</h2>
 <section class="panel">
 <label>Ingredients available</label><textarea id="ingredients" placeholder="e.g. halal chicken, eggs, tuna, rice, tomatoes, courgettes, lentils…"></textarea>
 <div class="row"><div class="field"><label>Meal type</label><select id="mealType"><option>Any meal</option><option>Quick dinner</option><option>High protein</option><option>Light meal</option><option>Family meal</option></select></div><div class="field"><label>Time available</label><select id="mealTime"><option>30 minutes</option><option>15 minutes</option><option>45 minutes</option><option>60 minutes</option></select></div></div>
 <button class="btn" onclick="suggestMeal()">Create meal idea</button><div id="mealResult" class="item muted">Your meal idea will appear here.</div>
 </section>
-<div class="note">Meal suggestions are simple offline rules, not a live AI service. Check ingredients and dietary requirements before cooking.</div>
-<section class="panel"><div class="eyebrow">Kitchen / Inspiration</div><h2>Three easy family directions</h2><div class="feature-grid"><div class="feature-card"><b>🍗 Protein bowl</b><span>Halal chicken, rice, crunchy vegetables and yoghurt-herb sauce</span></div><div class="feature-card"><b>🐟 Tuna & egg plate</b><span>Tuna, boiled eggs, tomatoes, olives and warm bread</span></div><div class="feature-card"><b>🥘 One-pan supper</b><span>Chicken, courgette, peppers and spices with couscous</span></div></div><p class="note">Meal inspiration only. Adapt quantities and ingredients to the family's preferences and available stock.</p></section>
+<div class="note">Offline meal suggestions. Verify ingredients and dietary requirements.</div>
+
 </div>
 <div class="tab" id="fitness"><div class="scene-ribbon" id="ribbon-fitness"><span><i class="live-dot"></i>THE ENERGY DECK · FITNESS</span><span>◆ R26</span></div>
-<div class="eyebrow">Fitness / Consistency</div><h2>Small actions. Strong habits.</h2><p class="lead">Track weekly sessions and keep the goal visible without turning it into pressure.</p>
+<div class="eyebrow">Fitness / Consistency</div><h2>Small actions. Strong habits.</h2>
 <section class="panel">
 <div class="row"><div class="field"><label>Weekly target (sessions)</label><input id="gymGoal" type="number" min="1" max="7" value="3"></div><div class="field"><label>Completed this week</label><input id="gymDone" type="number" min="0" max="7" value="0"></div></div>
 <button class="btn" onclick="saveFitness()">Update fitness week</button><div id="fitnessResult" class="item muted">Set your target and update your progress.</div>
 </section>
-<div class="note">This is a manual tracker. It does not read Apple Health or a gym app.</div>
-<section class="panel"><div class="eyebrow">Fitness / Weekly structure</div><h2>A balanced three-session rhythm</h2><div class="feature-grid"><div class="feature-card"><b>01 · Upper strength</b><span>Pressing, rows, shoulders and arms</span></div><div class="feature-card"><b>02 · Lower body</b><span>Squat pattern, hinge, calves and core</span></div><div class="feature-card"><b>03 · Back & shoulders</b><span>Lat work, upper back, delts and abs</span></div></div><p class="note">A planning template, not a prescribed programme. Log completed sessions above and adjust recovery to your needs.</p></section>
+<div class="note">Manual tracking; no Apple Health connection.</div>
+
 </div>
 <div class="tab" id="morocco"><div class="scene-ribbon"><span><i class="live-dot"></i>THE ATLAS LIONS · MATCH CENTRE</span><span>◆ MOROCCO</span></div>
 <div class="morocco-hero"><div class="morocco-kicker">Morocco national team · Men</div><div class="morocco-title">DIMA MAGHRIB 🇲🇦</div><div class="morocco-pill">NEXT FIXTURE · SCHEDULE SNAPSHOT</div><div class="morocco-next">Morocco vs Lesotho</div><div class="morocco-meta">Wednesday 24 March 2027 · 2027 Africa Cup of Nations qualification<br>Venue: Morocco · Kick-off: To be confirmed</div><p class="morocco-note">Fixture details can change. Renaissance will show a confirmed kick-off and venue when the federation publishes them.</p></div>
@@ -453,21 +480,34 @@ list('provisions','stockList',function(x,i){var old=!!x.text;return '<div class=
 list('calendar','calendarList',function(x,i){return '<div class="item"><strong>'+esc(x.title||x.text)+'</strong> <span class="tag">'+esc(x.priority||'Event')+'</span><div class="muted">'+esc(x.dateValue?dateLabel(x.dateValue):'Date not set')+(x.who?' · '+esc(x.who):'')+'</div><button class="btn danger" onclick="removeRecord(\'calendar\','+i+')">Delete</button></div>'});
 }
 function renderOverview(){
-var f=get('family'),h=get('home'),p=get('provisions'),c=get('calendar'),now=new Date(),end=new Date(now.getFullYear(),now.getMonth(),now.getDate()+7),up=[],alerts=[],i,d;
-document.getElementById('familyCount').innerHTML=f.length;document.getElementById('roomCount').innerHTML=h.length;document.getElementById('stockCount').innerHTML=p.length;
-for(i=0;i<c.length;i++){d=day(c[i].dateValue);if(d&&d>=new Date(now.getFullYear(),now.getMonth(),now.getDate())&&d<end)up.push(c[i])}
-document.getElementById('eventCount').innerHTML=up.length;
-document.getElementById('welcome').innerHTML=(now.getHours()<12?'Good morning.':(now.getHours()<18?'Good afternoon.':'Good evening.'))+' Welcome home.';
-document.getElementById('todayLine').innerHTML=now.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'})+' · Your family command centre is ready.';
-var pulse='<span class="tag">Family updates: '+f.length+'</span><span class="tag">Room readings: '+h.length+'</span><span class="tag">Provisions: '+p.length+'</span><span class="tag">Events this week: '+up.length+'</span>';
-if(f.length){var latest=f[f.length-1];pulse+='<div class="item">Latest family update: <strong>'+esc(latest.name||latest.text)+'</strong> — '+esc(latest.status||'recorded')+'</div>'}
-if(h.length){var rh=h[h.length-1];pulse+='<div class="item">Latest room reading: <strong>'+esc(rh.room||rh.text)+'</strong> — '+esc(rh.temp?rh.temp+' °C':'saved')+'</div>'}
-document.getElementById('pulse').innerHTML=pulse;
+var f=get('family'),h=get('home'),p=get('provisions'),c=get('calendar'),now=new Date(),startDay=new Date(now.getFullYear(),now.getMonth(),now.getDate()),end=new Date(now.getFullYear(),now.getMonth(),now.getDate()+7),up=[],alerts=[],attention=[],i,d,fitness={};
+function putText(id,value){var el=document.getElementById(id);if(el)el.textContent=value}
+function putHTML(id,value){var el=document.getElementById(id);if(el)el.innerHTML=value}
+putText('overviewDate',now.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}));
+putText('welcome','Household overview');
+putText('todayLine','Updated '+now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' · information recorded on this device');
+putText('familyCount',f.length);putText('roomCount',h.length);putText('stockCount',p.length);
+for(i=0;i<c.length;i++){d=day(c[i].dateValue);if(d&&d>=startDay&&d<end)up.push(c[i])}
 up.sort(function(a,b){return (a.dateValue||'').localeCompare(b.dateValue||'')});
-var u='';for(i=0;i<up.length;i++)u+='<div class="item"><strong>'+esc(dateLabel(up[i].dateValue))+'</strong> · '+esc(up[i].title||up[i].text)+' <span class="tag">'+esc(up[i].priority||'Event')+'</span></div>';
-document.getElementById('upcoming').innerHTML=u||'<div class="empty">No events in the next seven days. Add birthdays, appointments or reminders in Calendar.</div>';
-for(i=0;i<p.length;i++){if(p[i].expiry){d=day(p[i].expiry);if(d){var delta=Math.floor((d-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);if(delta<0)alerts.push('<div class="item bad">Expired: <strong>'+esc(p[i].name)+'</strong> · '+esc(dateLabel(p[i].expiry))+'</div>');else if(delta<=5)alerts.push('<div class="item warn">Use soon: <strong>'+esc(p[i].name)+'</strong> · '+(delta===0?'today':delta+' day(s) left')+'</div>')}}if(p[i].status==='Running low'||p[i].status==='Shopping list')alerts.push('<div class="item warn">Restock: <strong>'+esc(p[i].name)+'</strong> · '+esc(p[i].status)+'</div>')}
-document.getElementById('pantryWatch').innerHTML=alerts.join('')||'<div class="empty">No urgent pantry reminders. Add expiry dates and mark low items to activate this panel.</div>';
+putText('eventCount',up.length);
+var familyLine='No check-ins recorded';if(f.length){var latest=f[f.length-1];familyLine=esc(latest.name||latest.text||'Family')+' · '+esc(latest.status||'Recorded')+(latest.date?' · '+esc(latest.date):'')}
+putHTML('pulse',familyLine);
+var roomLine='No room readings';if(h.length){var rh=h[h.length-1];roomLine=esc(rh.room||rh.text||'Room')+' · '+esc(rh.temp!==undefined&&rh.temp!==''?rh.temp+' °C':'saved')+(rh.date?' · '+esc(rh.date):'')}
+putHTML('homePulse',roomLine);
+var u='';for(i=0;i<Math.min(up.length,2);i++)u+='<div class="item"><strong>'+esc(dateLabel(up[i].dateValue))+'</strong> · '+esc(up[i].title||up[i].text||'Event')+'</div>';
+putHTML('upcoming',u||'No events scheduled in the next 7 days');
+for(i=0;i<p.length;i++){
+ if(p[i].expiry){d=day(p[i].expiry);if(d){var delta=Math.floor((d-startDay)/86400000);if(delta<0){alerts.push('<div class="item bad">Expired: <strong>'+esc(p[i].name||p[i].text)+'</strong></div>');attention.push('Expired: '+(p[i].name||p[i].text))}else if(delta<=5){alerts.push('<div class="item warn">Use soon: <strong>'+esc(p[i].name||p[i].text)+'</strong> · '+(delta===0?'today':delta+'d')+'</div>');attention.push('Use soon: '+(p[i].name||p[i].text))}}}
+ if(p[i].status==='Running low'||p[i].status==='Shopping list'){alerts.push('<div class="item warn">Restock: <strong>'+esc(p[i].name||p[i].text)+'</strong></div>');attention.push('Restock: '+(p[i].name||p[i].text))}
+}
+putHTML('pantryWatch',alerts.slice(0,2).join('')||'No stock alerts');
+try{fitness=JSON.parse(localStorage.getItem('ren_fitness')||'{}')}catch(e){fitness={}}
+var fd=parseInt(fitness.done,10);if(isNaN(fd))fd=0;var fg=parseInt(fitness.goal,10);if(isNaN(fg)||fg<1)fg=3;
+putText('fitnessOverview',fd+'/'+fg);
+putText('fitnessOverviewDetail','Weekly target: 3 sessions each for Papa and Maman');
+if(!attention.length)attention.push('No urgent items');
+putText('attentionCount',attention[0]==='No urgent items'?0:attention.length);
+putHTML('attentionList',attention.slice(0,2).map(function(x){return '<div class="item">'+esc(x)+'</div>'}).join(''));
 }
 window.renderAll=function(){renderLists();renderOverview();renderBriefing()};
 function renderBriefing(){var f=get('family'),h=get('home'),p=get('provisions'),c=get('calendar'),lines=[],i;lines.push('Renaissance local briefing · '+stamp());lines.push('Family updates recorded: '+f.length+'.');lines.push('Room readings recorded: '+h.length+'.');lines.push('Provisions tracked: '+p.length+'.');lines.push('Calendar entries: '+c.length+'.');for(i=0;i<c.length;i++){if(c[i].dateValue)lines.push('Calendar: '+dateLabel(c[i].dateValue)+' — '+(c[i].title||c[i].text));}document.getElementById('briefingText').innerHTML=esc(lines.join('\\n')).replace(/\\n/g,'<br>')}
