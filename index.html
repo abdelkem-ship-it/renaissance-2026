@@ -442,12 +442,11 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <div class="note">Manual tracking; no Apple Health connection.</div>
 
 </div>
-<div class="tab" id="morocco"><div class="scene-ribbon"><span><i class="live-dot"></i>THE ATLAS LIONS · MATCH CENTRE</span><span>◆ MOROCCO</span></div>
-<div class="morocco-hero"><div class="morocco-kicker">Morocco national team · Men</div><div class="morocco-title">DIMA MAGHRIB 🇲🇦</div><div class="morocco-pill">NEXT FIXTURE · SCHEDULE SNAPSHOT</div><div class="morocco-next">Morocco vs Lesotho</div><div class="morocco-meta">Wednesday 24 March 2027 · 2027 Africa Cup of Nations qualification<br>Venue: Morocco · Kick-off: To be confirmed</div><p class="morocco-note">Fixture details can change. Renaissance will show a confirmed kick-off and venue when the federation publishes them.</p></div>
-<div class="morocco-grid"><div class="morocco-stat"><b>2</b><span>AFCON titles*</span></div><div class="morocco-stat"><b>W W D</b><span>Recent form</span></div><div class="morocco-stat"><b>6th*</b><span>FIFA rank snapshot</span></div></div>
-<section class="panel"><div class="eyebrow">Latest international results</div><h2>Recent battles</h2><table class="morocco-results"><tr><td>17 Nov 2026</td><td>Niger</td><td class="win">WIN 1–0</td></tr><tr><td>13 Nov 2026</td><td>Niger</td><td class="win">WIN 5–1</td></tr><tr><td>04 Oct 2026</td><td>Mali</td><td class="draw">DRAW 1–1</td></tr><tr><td>29 Sep 2026</td><td>Lesotho</td><td class="win">WIN 2–0</td></tr><tr><td>25 Sep 2026</td><td>Gabon</td><td class="win">WIN 2–0</td></tr></table><p class="morocco-note">Results are the latest published senior men's internationals in the schedule snapshot.</p></section>
-<section class="panel"><div class="eyebrow">Historical record</div><h2>Morocco through the years</h2><p class="lead">The match centre will build opponent-by-opponent head-to-head records as verified match data is added.</p><div class="morocco-grid"><div class="morocco-stat"><b>1976</b><span>AFCON champions</span></div><div class="morocco-stat"><b>2025</b><span>AFCON champions*</span></div><div class="morocco-stat"><b>7</b><span>World Cup appearances*</span></div></div><p class="morocco-note">*Historical totals and ranking are source snapshots, not live feeds. Detailed head-to-head totals should be verified against the official match archive before being treated as definitive.</p></section>
-<section class="panel"><div class="eyebrow">Match-day experience</div><h2>Bring the family together</h2><p class="muted">A match reminder can be added to the shared Renaissance family calendar. The live countdown, confirmed kick-off, opponent history and match soundtrack will be enabled as the match-data connection is completed.</p><button class="btn" onclick="showTab('calendar')">Open family calendar</button></section>
+<div class="tab" id="morocco"><div class="scene-ribbon"><span><i class="live-dot"></i>MOROCCO · MATCH CENTRE</span><span>🇲🇦 ATLAS LIONS</span></div>
+<div class="eyebrow">MOROCCO · MEN'S NATIONAL TEAM</div><h2>Fixtures & head-to-head</h2>
+<section class="panel"><div class="morocco-title">DIMA MAGHRIB 🇲🇦</div><div class="morocco-next" id="moroccoNextFixture">Next fixture not verified</div><div class="morocco-meta" id="moroccoFeedStatus">Live fixture data is not connected yet. No date, opponent or kick-off is being presented as confirmed.</div></section>
+<section class="panel"><h3>Recent results</h3><div id="moroccoRecentResults" class="empty">Results will appear here when a verified match-data source is connected.</div></section>
+<section class="panel"><h3>Head-to-head record</h3><div id="moroccoHeadToHead" class="empty">Opponent records require a verified match archive. No unverified totals shown.</div></section>
 </div>
 <div class="tab" id="briefing"><div class="scene-ribbon" id="ribbon-briefing"><span><i class="live-dot"></i>THE DAILY TRANSMISSION · BRIEFING</span><span>◆ R26</span></div>
 <div class="eyebrow">BRIEFING · DATA SUMMARY</div><h2>Household report</h2>
@@ -526,7 +525,7 @@ window.suggestMeal=function(){var s=document.getElementById('ingredients').value
 window.saveFitness=function(){
 var pd=parseInt(document.getElementById('gymPapaDone').value,10),md=parseInt(document.getElementById('gymMamanDone').value,10);
 if(isNaN(pd)||pd<0||pd>3||isNaN(md)||md<0||md>3){alert('Enter completed sessions from 0 to 3 for each person.');return}
-var data={papa:{goal:3,done:pd},maman:{goal:3,done:md},week:(function(){var n=new Date();return n.getFullYear()+'-'+n.getWeek?.()||n.getFullYear()+'-'+Math.ceil((((n-new Date(n.getFullYear(),0,1))/86400000)+new Date(n.getFullYear(),0,1).getDay()+1)/7)})()};
+var n=new Date(),year=n.getFullYear(),first=new Date(year,0,1),week=Math.ceil((((n-first)/86400000)+first.getDay()+1)/7);var data={papa:{goal:3,done:pd},maman:{goal:3,done:md},week:year+'-'+week};
 localStorage.setItem('ren_fitness',JSON.stringify(data));
 document.getElementById('fitnessResult').innerHTML='Papa: '+pd+'/3 sessions · Maman: '+md+'/3 sessions. '+(pd===3&&md===3?'Both weekly targets achieved.':'Progress saved.');
 renderOverview();
