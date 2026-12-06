@@ -224,6 +224,23 @@ body.scene-morocco #cosmos{background:radial-gradient(ellipse at 18% 25%,rgba(34
 .morocco-hero:after{content:'✦';position:absolute;right:26px;top:10px;font-size:110px;color:rgba(255,255,255,.045);animation:orbitSpin 26s linear infinite}
 .morocco-kicker{font-size:10px;letter-spacing:2.5px;color:#8effc2;text-transform:uppercase}.morocco-title{font-size:30px;font-weight:800;letter-spacing:1px;margin:9px 0;color:#fff}.morocco-next{font-size:22px;font-weight:700;margin:14px 0 6px}.morocco-meta{font-size:12px;color:#c5ded9;line-height:1.8}.morocco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.morocco-stat{padding:13px;border:1px solid rgba(134,240,190,.17);border-radius:14px;background:rgba(7,30,34,.72)}.morocco-stat b{display:block;font-size:23px;color:#a1ffd0}.morocco-stat span{font-size:10px;color:#b8c9c7;letter-spacing:1px;text-transform:uppercase}.morocco-results{width:100%;border-collapse:collapse;font-size:12px}.morocco-results td{padding:10px 7px;border-bottom:1px solid rgba(150,210,210,.12)}.morocco-results .win{color:#8effbd;font-weight:bold}.morocco-results .draw{color:#ffe09a;font-weight:bold}.morocco-note{font-size:11px;color:#9fb8b5;line-height:1.7}.morocco-pill{display:inline-block;padding:5px 9px;border-radius:20px;background:rgba(40,190,120,.15);border:1px solid rgba(130,255,190,.25);color:#9dffcb;font-size:10px;letter-spacing:1px}
 @media(max-width:520px){.morocco-grid{grid-template-columns:repeat(3,1fr)}.morocco-title{font-size:25px}.morocco-hero{padding:19px 15px}}
+
+/* LEGACY SAFARI REPAIR — no flex-gap dependency */
+#family .family-grid{display:block;font-size:0;margin:14px -6px 20px}
+#family .family-card{display:inline-block;vertical-align:top;width:calc(50% - 14px);margin:7px;min-width:0;box-sizing:border-box;font-size:14px;flex:none}
+#family .family-portrait{height:190px;display:block}
+#family .avatar-art{left:50%;margin-left:-68px;bottom:0}
+#family .family-card-body{padding:15px 14px 16px}
+#family .family-name{font-size:21px;line-height:1.2}
+#family .family-description{min-height:42px;line-height:1.45}
+#family .family-select{display:block;width:100%;min-height:42px;margin-top:12px}
+#family .family-shared{clear:both}
+@media(max-width:520px){#family .family-card{width:calc(100% - 14px)}#family .family-portrait{height:210px}#family .family-stage{padding:20px 15px}}
+.weather-place-row{display:block;position:relative;z-index:2;margin:12px 0}
+.weather-place-row input{width:100%;box-sizing:border-box;padding:12px 13px;border-radius:10px;border:1px solid rgba(160,218,237,.28);background:rgba(3,14,27,.72);color:#fff;font-size:16px}
+.weather-actions{position:relative;z-index:2}
+.weather-actions .btn{margin:4px 6px 4px 0}
+.weather-panel .note{position:relative;z-index:2}
 </style>
 </head>
 <body>
@@ -242,7 +259,7 @@ body.scene-morocco #cosmos{background:radial-gradient(ellipse at 18% 25%,rgba(34
 <main>
 <div class="tab active" id="overview"><div class="scene-ribbon" id="ribbon-overview"><span><i class="live-dot"></i>THE FAMILY UNIVERSE · COMMAND DECK</span><span>◆ R26</span></div>
 <div class="command-hero"><div class="hero-kicker">Renaissance intelligence · private family edition</div><div class="hero-title" id="welcome">Your home. In sync.</div><div class="hero-copy" id="todayLine">One connected view of the people, plans and rhythms that make your home.</div><div class="hero-status">◆ SYSTEM ONLINE · LEGACY SAFARI MODE</div></div>
-<section class="weather-panel panel"><div class="weather-top"><div><div class="eyebrow">Outside / Live conditions</div><h2>Weather around home</h2><div class="muted" id="weatherStatus">Location is only used after you choose to share it.</div></div><div class="weather-symbol" id="weatherSymbol">☼</div></div><div class="weather-reading"><span id="weatherTemp">—°</span><div><strong id="weatherSummary">Ready when you are</strong><div class="muted" id="weatherDetails">Temperature · wind · rain</div></div></div><div class="weather-forecast" id="weatherForecast"><span>Today's forecast will appear here.</span></div><button class="btn" type="button" onclick="window.loadRenaissanceWeather()">USE MY LOCATION FOR WEATHER</button><div class="note">Weather data: Open-Meteo. After you approve location access, your coordinates are sent to the weather service for the forecast and are not stored in Renaissance.</div></section>
+<section class="weather-panel panel"><div class="weather-top"><div><div class="eyebrow">Outside / Live conditions</div><h2>Weather around home</h2><div class="muted" id="weatherStatus">Location is only used after you choose to share it.</div></div><div class="weather-symbol" id="weatherSymbol">☼</div></div><div class="weather-reading"><span id="weatherTemp">—°</span><div><strong id="weatherSummary">Ready when you are</strong><div class="muted" id="weatherDetails">Temperature · wind · rain</div></div></div><div class="weather-forecast" id="weatherForecast"><span>Today's forecast will appear here.</span></div><div class="weather-place-row"><input id="weatherPlace" type="text" value="Aubange" placeholder="Enter town or postcode (e.g. Aubange, Luxembourg)" autocapitalize="words"></div><div class="weather-actions"><button class="btn" type="button" onclick="window.loadWeatherForPlace()">GET WEATHER FOR THIS PLACE</button><button class="btn" type="button" onclick="window.loadRenaissanceWeather()">USE DEVICE LOCATION</button></div><div class="note">Older Safari workaround: enter a town manually if GPS fails. The place is sent to Open-Meteo for geocoding; its coordinates are then used for the forecast.</div></section>
 <div class="eyebrow">Command centre / Today</div>
 <h2>Household overview</h2>
 <p class="lead">Your household at a glance.</p>
@@ -454,33 +471,33 @@ function weatherDescription(code){
 var m={0:['Clear sky','☀'],1:['Mainly clear','🌤'],2:['Partly cloudy','⛅'],3:['Overcast','☁'],45:['Fog','〰'],48:['Rime fog','〰'],51:['Light drizzle','🌦'],53:['Drizzle','🌦'],55:['Heavy drizzle','🌧'],61:['Light rain','🌦'],63:['Rain','🌧'],65:['Heavy rain','🌧'],71:['Light snow','❄'],73:['Snow','❄'],75:['Heavy snow','❄'],80:['Rain showers','🌧'],81:['Showers','🌧'],82:['Heavy showers','⛈'],95:['Thunderstorm','⛈'],96:['Storm with hail','⛈'],99:['Strong thunderstorm','⛈']};
 return m[code]||['Conditions updated','☼'];
 }
-window.loadRenaissanceWeather=function(){
-var status=document.getElementById('weatherStatus');
-if(!navigator.geolocation){status.innerHTML='Location is not supported by this browser.';return;}
-status.innerHTML='Requesting your permission…';
-navigator.geolocation.getCurrentPosition(function(pos){
-var lat=pos.coords.latitude,lon=pos.coords.longitude;
-status.innerHTML='Fetching the local forecast…';
-var url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(lat)+'&longitude='+encodeURIComponent(lon)+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=3&timezone=auto';
-var x=new XMLHttpRequest();
-x.onreadystatechange=function(){
-if(x.readyState!==4)return;
-if(x.status<200||x.status>=300){status.innerHTML='Weather service unavailable. Try again later.';return;}
-try{
-var d=JSON.parse(x.responseText),c=d.current,desc=weatherDescription(c.weather_code),days=d.daily,i,html='';
+function renaissanceWeatherRequest(url,done){
+var x=new XMLHttpRequest(),finished=false,timer=setTimeout(function(){if(!finished){finished=true;try{x.abort();}catch(e){}done(null,'timeout');}},18000);
+try{x.open('GET',url+(url.indexOf('?')>=0?'&':'?')+'_r='+new Date().getTime(),true);x.setRequestHeader('Accept','application/json');
+x.onreadystatechange=function(){if(x.readyState!==4||finished)return;finished=true;clearTimeout(timer);if(x.status>=200&&x.status<300){try{done(JSON.parse(x.responseText),null);}catch(e){done(null,'parse');}}else{done(null,'http '+x.status);}};
+x.onerror=function(){if(finished)return;finished=true;clearTimeout(timer);done(null,'network');};
+x.ontimeout=function(){if(finished)return;finished=true;clearTimeout(timer);done(null,'timeout');};x.send(null);
+}catch(e){if(!finished){finished=true;clearTimeout(timer);done(null,'exception');}}
+}
+function renaissanceRenderWeather(d,place){
+var c=d.current,days=d.daily,desc=weatherDescription(c.weather_code),i,html='';
 document.getElementById('weatherTemp').innerHTML=Math.round(c.temperature_2m)+'°';
-document.getElementById('weatherSummary').innerHTML=desc[0];
-document.getElementById('weatherSymbol').innerHTML=desc[1];
+document.getElementById('weatherSummary').innerHTML=desc[0];document.getElementById('weatherSymbol').innerHTML=desc[1];
 document.getElementById('weatherDetails').innerHTML='Feels like '+Math.round(c.apparent_temperature)+'° · Wind '+Math.round(c.wind_speed_10m)+' km/h · Humidity '+Math.round(c.relative_humidity_2m)+'%';
-for(i=0;i<days.time.length;i++){var dd=new Date(days.time[i]+'T12:00:00'),wd=weatherDescription(days.weather_code[i]);html+='<span><strong>'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dd.getDay()]+'</strong> · '+wd[1]+' '+Math.round(days.temperature_2m_max[i])+'° / '+Math.round(days.temperature_2m_min[i])+'° · Rain '+(days.precipitation_probability_max[i]===null?'—':days.precipitation_probability_max[i]+'%')+'</span>';}
-document.getElementById('weatherForecast').innerHTML=html;
-status.innerHTML='Forecast updated · '+(d.timezone||'local area')+' · '+new Date().toLocaleTimeString();
-}catch(e){status.innerHTML='Could not read the forecast. Please try again.';}
+if(days&&days.time){for(i=0;i<days.time.length;i++){var dd=new Date(days.time[i]+'T12:00:00'),wd=weatherDescription(days.weather_code[i]);html+='<span><strong>'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dd.getDay()]+'</strong> · '+wd[1]+' '+Math.round(days.temperature_2m_max[i])+'° / '+Math.round(days.temperature_2m_min[i])+'° · Rain '+(days.precipitation_probability_max[i]===null?'—':days.precipitation_probability_max[i]+'%')+'</span>';}}
+document.getElementById('weatherForecast').innerHTML=html||'<span>Current conditions received; daily forecast unavailable.</span>';document.getElementById('weatherStatus').innerHTML='Updated for '+place+' · '+(d.timezone||'local time')+' · '+new Date().toLocaleTimeString();
+}
+function renaissanceFetchForecast(lat,lon,place){
+document.getElementById('weatherStatus').innerHTML='Connecting to forecast service for '+place+'…';
+var url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(lat)+'&longitude='+encodeURIComponent(lon)+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=3&timezone=auto';
+renaissanceWeatherRequest(url,function(d,err){if(!d){document.getElementById('weatherStatus').innerHTML='Weather request failed ('+err+'). Try another network or open the forecast directly.';return;}if(!d.current){document.getElementById('weatherStatus').innerHTML='Unexpected response from weather service.';return;}renaissanceRenderWeather(d,place);});
+}
+window.loadWeatherForPlace=function(){
+var input=document.getElementById('weatherPlace'),place=input?input.value.replace(/^\s+|\s+$/g,''):'';if(!place){document.getElementById('weatherStatus').innerHTML='Enter a town or postcode first.';return;}
+document.getElementById('weatherStatus').innerHTML='Finding '+place+'…';var url='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(place)+'&count=1&language=en&format=json';
+renaissanceWeatherRequest(url,function(d,err){if(!d||!d.results||!d.results.length){document.getElementById('weatherStatus').innerHTML='Could not find that place ('+(err||'no match')+'). Check spelling or try a nearby town.';return;}var p=d.results[0],label=p.name+(p.admin1?', '+p.admin1:'')+(p.country?', '+p.country:'');renaissanceFetchForecast(p.latitude,p.longitude,label);});
 };
-x.onerror=function(){status.innerHTML='Could not reach the weather service. Check the connection.';};
-x.open('GET',url,true);x.send(null);
-},function(err){status.innerHTML=err.code===1?'Location permission was declined. You can enable it in Safari Settings.':'Could not determine location. Check Location Services and try again.';},{enableHighAccuracy:false,timeout:15000,maximumAge:600000});
-};
+window.loadRenaissanceWeather=function(){var status=document.getElementById('weatherStatus');if(!navigator.geolocation){status.innerHTML='Device location unavailable. Enter a town above instead.';return;}status.innerHTML='Requesting device location…';navigator.geolocation.getCurrentPosition(function(pos){renaissanceFetchForecast(pos.coords.latitude,pos.coords.longitude,'device location');},function(err){status.innerHTML='Device location unavailable (code '+err.code+'). Use the town field above — no GPS permission needed.';},{enableHighAccuracy:false,timeout:10000,maximumAge:1800000});};
 
 function tick(){var el=document.getElementById('clock');el.innerHTML=new Date().toLocaleDateString()+' · '+new Date().toLocaleTimeString()}
 document.getElementById('enterRenaissance').onclick=enterRenaissance;document.getElementById('soundControl').onclick=toggleRenaissanceSound;document.body.className='scene-overview';tick();setInterval(tick,30000);renderAll();
