@@ -289,6 +289,14 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 
 /* USEFUL SCENE CONTENT */
 .feature-grid{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.feature-card{flex:1 1 175px;min-width:0;padding:14px;border:1px solid rgba(108,201,229,.23);border-radius:13px;background:linear-gradient(145deg,rgba(18,43,65,.92),rgba(7,18,33,.98));box-shadow:inset 0 1px rgba(255,255,255,.04)}.feature-card b{display:block;color:#f0d18c;font-size:13px;margin-bottom:7px}.feature-card span{display:block;color:#b8cddd;font-size:11px;line-height:1.5}.check-row{padding:10px 0;border-bottom:1px solid rgba(111,194,221,.15);display:flex;justify-content:space-between;align-items:center;gap:8px;color:#d9eaf4;font-size:12px}.check-row:last-of-type{border-bottom:0}
+
+/* Real family photograph — compact SVG/JPEG asset for legacy Safari */
+.real-family-banner{position:relative;overflow:hidden;margin:14px 0 18px;border:1px solid rgba(255,205,112,.65);border-radius:18px;background:linear-gradient(120deg,#071326,#102642);box-shadow:0 0 22px rgba(0,191,255,.16),0 0 18px rgba(255,185,76,.13)}
+.real-family-banner img{display:block;width:100%;height:auto;max-height:390px;object-fit:cover;object-position:center 42%}
+.real-family-caption{padding:10px 14px;color:#f6d58b;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;background:linear-gradient(90deg,rgba(5,12,25,.96),rgba(7,25,48,.82))}
+.family-stage .real-family-banner{margin-top:16px}
+@media(min-width:700px){.real-family-banner img{max-height:430px;object-fit:contain;background:#030914}}
+
 </style>
 </head>
 <body>
@@ -306,7 +314,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 </header>
 <main>
 <div class="tab active" id="overview"><div class="scene-ribbon" id="ribbon-overview"><span><i class="live-dot"></i>THE FAMILY UNIVERSE · COMMAND DECK</span><span>◆ R26</span></div>
-<div class="command-hero"><div class="hero-kicker">Renaissance intelligence · private family edition</div><div class="hero-title" id="welcome">Your home. In sync.</div><div class="hero-copy" id="todayLine">One connected view of the people, plans and rhythms that make your home.</div><div class="hero-status">◆ SYSTEM ONLINE · LEGACY SAFARI MODE</div></div>
+<div class="command-hero"><div class="hero-kicker">Renaissance intelligence · private family edition</div><div class="hero-title" id="welcome">Your home. In sync.</div><div class="hero-copy" id="todayLine">One connected view of the people, plans and rhythms that make your home.</div><div class="hero-status">◆ SYSTEM ONLINE · LEGACY SAFARI MODE</div></div><div class="real-family-banner"><img src="family-portrait.svg" alt="Papa, Mehdi, Maman and Nour together"><div class="real-family-caption">Papa · Mehdi · Maman · Nour — Our Family, Our Home, Our Life</div></div>
 <section class="weather-panel panel"><div class="weather-top"><div><div class="eyebrow">Outside / Live conditions</div><h2>Weather around home</h2><div class="muted" id="weatherStatus">Location is only used after you choose to share it.</div></div><div class="weather-symbol" id="weatherSymbol">☼</div></div><div class="weather-reading"><span id="weatherTemp">—°</span><div><strong id="weatherSummary">Ready when you are</strong><div class="muted" id="weatherDetails">Temperature · wind · rain</div></div></div><div class="weather-forecast" id="weatherForecast"><span>Today's forecast will appear here.</span></div><div class="weather-place-row"><input id="weatherPlace" type="text" value="" placeholder="Enter town or postcode (e.g. Aubange, Luxembourg)" autocapitalize="words"></div><div id="weatherFallback"></div><div class="weather-actions"><button class="btn" type="button" onclick="window.loadWeatherForPlace()">GET WEATHER FOR THIS PLACE</button><button class="btn" type="button" onclick="window.loadRenaissanceWeather()">USE DEVICE LOCATION</button></div><div class="note">Older Safari workaround: enter a town manually if GPS fails. The place is sent to Open-Meteo for geocoding; its coordinates are then used for the forecast.</div></section>
 <div class="eyebrow">Command centre / Today</div>
 <h2>Household overview</h2>
@@ -326,7 +334,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <section class="family-stage">
 <div class="family-overline">Renaissance · The inner circle</div>
 <div class="family-heading">Four identities. One home.</div>
-<div class="family-intro">Meet the people at the heart of your family universe. Each profile has its own visual signature; choose a profile to make a quick check-in.</div>
+<div class="family-intro">Meet the people at the heart of your family universe. Each profile has its own visual signature; choose a profile to make a quick check-in.</div><div class="real-family-banner"><img src="family-portrait.svg" alt="Real family portrait of Papa, Mehdi, Maman and Nour"><div class="real-family-caption">The real family behind Renaissance</div></div>
 </section>
 <div class="family-grid">
 <article class="family-card papa"><div class="family-portrait"><div class="avatar-art papa" aria-hidden="true"><div class="avatar-hair"></div><div class="avatar-face"><i class="avatar-eye left"></i><i class="avatar-eye right"></i><i class="avatar-nose"></i><i class="avatar-mouth"></i><i class="avatar-glasses"></i><i class="avatar-beard"></i></div><div class="avatar-neck"></div><div class="avatar-jacket"></div><div class="avatar-detail"></div></div></div><div class="family-card-body"><div class="family-role">The patriarch · Signature style</div><div class="family-name">Papa</div><div class="family-description">Close buzz cut, refined glasses and a sharp, executive luxury-suit look.</div><button class="family-select" onclick="selectFamily('Papa')">CHECK IN AS PAPA</button></div></article>
