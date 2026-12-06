@@ -553,8 +553,17 @@ renaissanceWeatherRequest(url,function(d,err){if(!d||!d.results||!d.results.leng
 };
 window.loadRenaissanceWeather=function(){var status=document.getElementById('weatherStatus');if(!navigator.geolocation){status.innerHTML='Device location unavailable. Enter a town above instead.';return;}status.innerHTML='Requesting device location…';navigator.geolocation.getCurrentPosition(function(pos){renaissanceFetchForecast(pos.coords.latitude,pos.coords.longitude,'device location');},function(err){status.innerHTML='Device location unavailable (code '+err.code+'). Use the town field above — no GPS permission needed.';},{enableHighAccuracy:false,timeout:10000,maximumAge:1800000});};
 
+function loadCloudWeatherSnapshot(){
+var status=document.getElementById('weatherStatus');
+if(status)status.innerHTML='Loading the latest cloud weather snapshot…';
+renaissanceWeatherRequest('weather.json',function(d,err){
+if(!d||!d.current){if(status)status.innerHTML='Cloud weather snapshot is not published yet ('+(err||'not ready')+').';return;}
+renaissanceRenderWeather(d,d.place_label||'Aubange');
+if(status)status.innerHTML='Cloud updated · '+(d.place_label||'Aubange')+' · '+(d.generated_at_utc||'latest snapshot')+' · Open-Meteo';
+});
+}
 function tick(){var el=document.getElementById('clock');el.innerHTML=new Date().toLocaleDateString()+' · '+new Date().toLocaleTimeString()}
-document.getElementById('enterRenaissance').onclick=enterRenaissance;document.getElementById('soundControl').onclick=toggleRenaissanceSound;document.body.className='scene-overview';tick();setInterval(tick,30000);renderAll();
+document.getElementById('enterRenaissance').onclick=enterRenaissance;document.getElementById('soundControl').onclick=toggleRenaissanceSound;document.body.className='scene-overview';tick();setInterval(tick,30000);renderAll();loadCloudWeatherSnapshot();
 })();
 </script>
 </body>
