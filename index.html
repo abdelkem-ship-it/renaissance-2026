@@ -2,72 +2,205 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#07111f">
-<title>Renaissance 2026 — Family Command Centre</title>
+<title>Renaissance 2026 | Family Command Centre</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:#07111f;color:#eaf5ff}
-body{background:radial-gradient(ellipse at 85% 0%,#123b55 0,transparent 38%),linear-gradient(145deg,#07111f,#0a1728 65%,#07111f)}
-header{padding:22px 18px 14px;border-bottom:1px solid rgba(104,220,255,.2);background:rgba(5,15,28,.8)}
-.brand{font-size:12px;letter-spacing:3px;color:#75e5ff;text-transform:uppercase}.hero{font-size:27px;font-weight:700;margin:7px 0 4px}.sub{color:#9cb5c8;font-size:13px}
-main{max-width:980px;margin:0 auto;padding:16px}
-.status{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 18px}.pill{border:1px solid rgba(105,220,255,.28);background:rgba(17,54,76,.55);border-radius:20px;padding:7px 11px;font-size:11px;color:#bcefff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}
-.tile,.panel{background:linear-gradient(145deg,rgba(18,43,65,.92),rgba(9,24,41,.94));border:1px solid rgba(103,206,244,.19);border-radius:15px;padding:15px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
-.tile{min-height:112px}.ico{font-size:22px}.tile h3{font-size:14px;margin:9px 0 4px}.tile p{font-size:11px;color:#9eb8ca;margin:0;line-height:1.45}
-section{margin-top:19px}.section-title{font-size:16px;margin:0 0 10px;color:#d9f6ff}.muted{color:#9eb8ca;font-size:12px;line-height:1.5}
-input,select,textarea,button{font:inherit}input,select,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid rgba(120,205,238,.28);background:#071625;color:#eaf5ff;margin:5px 0 10px}
-button{border:1px solid rgba(95,222,255,.45);border-radius:9px;background:linear-gradient(90deg,#0d617d,#117c91);color:white;padding:10px 13px;font-weight:600;cursor:pointer;margin:3px 4px 3px 0}
-button.secondary{background:#142b40}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
-.entry{border-top:1px solid rgba(130,190,220,.15);padding:9px 0;font-size:13px}.entry small{color:#9eb8ca}
-nav{display:flex;gap:7px;overflow-x:auto;padding:12px 0 3px}nav button{white-space:nowrap;font-size:12px;padding:8px 11px}
-.tab{display:none}.tab.active{display:block}.metric{font-size:25px;font-weight:700;color:#80e8ff}.foot{padding:25px 4px;text-align:center;color:#718da3;font-size:10px}
-.notice{border-left:3px solid #68dfff;padding:9px 11px;background:rgba(15,62,82,.35);font-size:12px;color:#c5e8f4;border-radius:5px}
-@media(min-width:700px){.hero{font-size:34px}main{padding:22px}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:#06101d;color:#edf8ff}
+body{background:radial-gradient(ellipse at 82% 0%,#16445b 0,transparent 42%),linear-gradient(145deg,#06101d,#0a1a2b 62%,#06101d);background-attachment:fixed}
+button,input,select,textarea{font:inherit}
+.top{padding:21px 16px 13px;background:rgba(4,13,24,.94);border-bottom:1px solid rgba(100,220,255,.22)}
+.brand{font-size:10px;letter-spacing:3px;color:#72e6ff;text-transform:uppercase}
+.hero{font-size:29px;font-weight:800;letter-spacing:-.7px;margin:7px 0 3px}
+.sub{font-size:12px;color:#a6c1d3;line-height:1.45}
+.clockline{margin-top:11px;color:#c9f4ff;font-size:12px}
+nav{display:block;white-space:nowrap;overflow-x:auto;padding:12px 0 2px;-webkit-overflow-scrolling:touch}
+nav button{display:inline-block;margin:0 5px 0 0;padding:9px 12px;border:1px solid rgba(106,218,250,.25);border-radius:20px;background:#10273a;color:#c8e8f4;font-size:11px}
+nav button.active{background:#0d7891;border-color:#70e8ff;color:#fff}
+main{max-width:1050px;margin:0 auto;padding:14px}
+.tab{display:none}.tab.active{display:block}
+.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#70dff7;margin:5px 0 9px}
+h2{font-size:19px;margin:0 0 7px;letter-spacing:-.3px}
+h3{font-size:13px;margin:0 0 6px}
+.lead{font-size:12px;color:#9eb9cb;line-height:1.55;margin:0 0 14px}
+.panel,.tile{background:linear-gradient(145deg,rgba(18,45,66,.96),rgba(8,24,40,.96));border:1px solid rgba(105,208,242,.2);border-radius:16px;padding:14px;margin:11px 0;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.tiles{font-size:0;margin:0 -5px}
+.tile{display:inline-block;vertical-align:top;width:calc(50% - 10px);min-height:105px;margin:5px;font-size:12px}
+.tile .symbol{font-size:20px;margin-bottom:8px;color:#8cecff}
+.tile .value{font-size:24px;font-weight:800;color:#8cecff;margin:4px 0}
+.tile .hint{font-size:10px;color:#9bb7c9;line-height:1.4}
+.metric{font-size:26px;font-weight:800;color:#8cecff}
+.row{display:flex;flex-wrap:wrap;margin:0 -4px}
+.field{flex:1;min-width:125px;padding:0 4px}
+label{display:block;color:#9eb9cb;font-size:10px;margin:7px 0 3px}
+input,select,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid rgba(122,207,237,.27);background:#071625;color:#edf8ff;margin:3px 0 7px;min-height:39px}
+textarea{min-height:82px;resize:vertical}
+.btn{display:inline-block;border:1px solid rgba(103,228,255,.5);border-radius:10px;background:linear-gradient(90deg,#0b617d,#117f91);color:#fff;padding:10px 13px;font-size:12px;font-weight:700;margin:5px 5px 4px 0}
+.btn.secondary{background:#172e43;border-color:rgba(130,192,218,.25);color:#c7e5f1}
+.btn.danger{background:#492b37;border-color:#9c596c}
+.note{border-left:3px solid #6be4ff;background:rgba(17,70,91,.34);padding:10px 12px;border-radius:6px;color:#c8eaf5;font-size:11px;line-height:1.5;margin:10px 0}
+.muted{color:#9bb5c7;font-size:11px;line-height:1.55}
+.item{border-top:1px solid rgba(138,196,222,.14);padding:10px 0;font-size:12px;line-height:1.45}
+.item:first-child{border-top:0}
+.item strong{color:#eaf9ff}
+.tag{display:inline-block;border:1px solid rgba(107,220,247,.25);background:rgba(19,70,91,.45);border-radius:20px;padding:4px 8px;font-size:9px;color:#bceeff;margin:3px 4px 2px 0}
+.good{color:#83edc1}.warn{color:#ffd27c}.bad{color:#ff9eaa}
+.progress{height:7px;background:#142b3c;border-radius:10px;overflow:hidden;margin:9px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#27a8b7,#80f0d0);width:0}
+.empty{padding:12px 0;color:#829eaf;font-size:11px}
+.footer{text-align:center;padding:24px 8px;color:#6f899b;font-size:9px;letter-spacing:1px}
+.hide{display:none}
+@media(min-width:650px){.top{padding:25px 24px 14px}.hero{font-size:36px}main{padding:22px}.tile{width:calc(25% - 10px)}.panel{padding:18px}}
 </style>
 </head>
 <body>
-<header><div class="brand">Renaissance 2026 · Private family system</div><div class="hero">Your home. In sync.</div><div class="sub">A calm command centre for family, home, health and everyday life.</div>
+<header class="top">
+<div class="brand">Renaissance 2026 · Family intelligence</div>
+<div class="hero">Your home. In sync.</div>
+<div class="sub">One calm place for the people, plans and rhythms that make a home.</div>
+<div class="clockline" id="clock">Loading local time…</div>
 <nav id="nav">
-<button data-tab="overview">Overview</button><button data-tab="family">Family</button><button data-tab="home">Home</button><button data-tab="provisions">Provisions</button><button data-tab="calendar">Calendar</button><button data-tab="kitchen">Kitchen AI</button><button data-tab="fitness">Fitness</button><button data-tab="briefing">Briefing</button>
-</nav></header>
+<button class="active" data-tab="overview">◈ Overview</button><button data-tab="family">♡ Family</button><button data-tab="home">⌂ Home</button><button data-tab="pantry">▤ Provisions</button><button data-tab="calendar">◷ Calendar</button><button data-tab="kitchen">✦ Kitchen</button><button data-tab="fitness">↗ Fitness</button><button data-tab="briefing">☼ Briefing</button><button data-tab="backup">⚙ Backup</button>
+</nav>
+</header>
 <main>
-<div class="status"><span class="pill">● Prototype running</span><span class="pill">iPad legacy mode</span><span class="pill" id="clock">Local time</span><span class="pill">Data stored on this device</span></div>
 <div class="tab active" id="overview">
-<div class="grid">
-<div class="tile"><div class="ico">⌂</div><h3>Home status</h3><p>Room readings and household notes</p></div>
-<div class="tile"><div class="ico">♡</div><h3>Family</h3><p>Manual check-ins and arrival notes</p></div>
-<div class="tile"><div class="ico">▤</div><h3>Provisions</h3><p>Stock, expiry and shopping list</p></div>
-<div class="tile"><div class="ico">◷</div><h3>Calendar</h3><p>Dates and reminders</p></div>
-<div class="tile"><div class="ico">✦</div><h3>Kitchen AI</h3><p>Meal ideas from ingredients you enter</p></div>
-<div class="tile"><div class="ico">↗</div><h3>Fitness</h3><p>Weekly gym accountability</p></div>
+<div class="eyebrow">Command centre / Today</div>
+<h2 id="welcome">Good day. Welcome home.</h2>
+<p class="lead" id="todayLine">Your household overview, at a glance.</p>
+<div class="tiles">
+<div class="tile"><div class="symbol">♡</div><div class="value" id="familyCount">0</div><h3>Family updates</h3><div class="hint">Latest check-ins recorded</div></div>
+<div class="tile"><div class="symbol">⌂</div><div class="value" id="roomCount">0</div><h3>Room readings</h3><div class="hint">Temperature logs saved</div></div>
+<div class="tile"><div class="symbol">▤</div><div class="value" id="stockCount">0</div><h3>Provisions</h3><div class="hint">Items in your household list</div></div>
+<div class="tile"><div class="symbol">◷</div><div class="value" id="eventCount">0</div><h3>Upcoming plans</h3><div class="hint">Events in the next 7 days</div></div>
 </div>
-<section class="panel"><h2 class="section-title">System briefing</h2><p class="notice">Renaissance is installed as a first prototype. It is not yet connected to family phones, room sensors, external calendars or live AI services. Add sample information below to test the dashboard.</p><div id="summary" class="muted" style="margin-top:12px">No entries yet. Your dashboard will update as you add information.</div></section>
+<section class="panel"><div class="eyebrow">Your daily signal</div><h2>Household pulse</h2><div id="pulse" class="muted">Add a few entries to bring your dashboard to life.</div></section>
+<section class="panel"><div class="eyebrow">Next on the horizon</div><h2>Coming up</h2><div id="upcoming" class="empty">No upcoming events recorded.</div></section>
+<section class="panel"><div class="eyebrow">Stay ahead</div><h2>Pantry watch</h2><div id="pantryWatch" class="empty">Your stock and expiry reminders will appear here.</div></section>
+<div class="note">Renaissance is currently a private-to-this-browser prototype. Entries are stored on this iPad, not shared automatically with other family devices.</div>
 </div>
-<div class="tab" id="family"><section class="panel"><h2 class="section-title">Family presence</h2><p class="muted">Record voluntary check-ins. Automatic location tracking is not enabled; it requires each person's consent and a separate integration.</p><div class="row"><input id="person" placeholder="Family member"><select id="presence"><option>At home</option><option>Left home</option><option>On the way</option><option>Arrived safely</option></select></div><input id="presenceNote" placeholder="Optional note"><button onclick="addEntry('family')">Save check-in</button><div id="familyList"></div></section></div>
-<div class="tab" id="home"><section class="panel"><h2 class="section-title">Room climate log</h2><p class="muted">Manual readings for now. Live temperature alerts need compatible Wi-Fi sensors and integration.</p><div class="row"><input id="room" placeholder="Room (e.g. Living room)"><input id="temp" type="number" step="0.1" placeholder="Temperature °C"></div><button onclick="addEntry('home')">Save reading</button><div id="homeList"></div></section></div>
-<div class="tab" id="provisions"><section class="panel"><h2 class="section-title">Household provisions</h2><div class="row"><input id="item" placeholder="Item"><input id="quantity" placeholder="Quantity / status"></div><input id="expiry" placeholder="Expiry date (optional, e.g. 2026-12-20)"><button onclick="addEntry('provisions')">Add provision</button><div id="provisionsList"></div></section></div>
-<div class="tab" id="calendar"><section class="panel"><h2 class="section-title">Family calendar</h2><div class="row"><input id="eventDate" type="date"><input id="eventTitle" placeholder="Birthday, appointment, reminder..."></div><button onclick="addEntry('calendar')">Add event</button><div id="calendarList"></div></section></div>
-<div class="tab" id="kitchen"><section class="panel"><h2 class="section-title">Kitchen assistant</h2><p class="muted">Enter available ingredients to get a simple meal suggestion. This first version uses a local rule-based suggestion, not a live AI connection.</p><textarea id="ingredients" rows="3" placeholder="e.g. chicken, eggs, tuna, rice, tomatoes, courgettes"></textarea><button onclick="suggestMeal()">Suggest a meal</button><div id="mealResult" class="entry"></div></section></div>
-<div class="tab" id="fitness"><section class="panel"><h2 class="section-title">Gym accountability</h2><div class="row"><input id="gymGoal" type="number" min="1" max="7" value="3" placeholder="Weekly target"><input id="gymDone" type="number" min="0" max="7" value="0" placeholder="Sessions completed"></div><button onclick="saveFitness()">Update week</button><div id="fitnessResult" class="entry"></div></section></div>
-<div class="tab" id="briefing"><section class="panel"><h2 class="section-title">Daily family briefing</h2><p class="muted">A summary of information entered into this device. It does not yet read your messages, calendar or connected smart-home devices.</p><button onclick="renderSummary()">Refresh briefing</button><div id="briefingText" class="entry"></div></section></div>
-<div class="foot">RENAISSANCE 2026 · Prototype 0.1 · Private device storage · Built for legacy Safari</div>
+<div class="tab" id="family">
+<div class="eyebrow">People / Presence</div><h2>Family check-in</h2><p class="lead">A simple shared-language record of who's home, away or on the way. Each person should choose to share their status.</p>
+<section class="panel">
+<div class="row"><div class="field"><label>Family member</label><input id="person" placeholder="Name"></div><div class="field"><label>Status</label><select id="presence"><option>At home</option><option>Left home</option><option>On the way</option><option>Arrived safely</option><option>Out for the day</option></select></div></div>
+<label>Optional note</label><input id="presenceNote" placeholder="e.g. Back after class">
+<button class="btn" onclick="addFamily()">Save check-in</button><div class="muted">This is a manual check-in, not GPS tracking or proof of location.</div>
+</section>
+<section class="panel"><h3>Latest family updates</h3><div id="familyList" class="empty">No check-ins yet.</div></section>
+</div>
+<div class="tab" id="home">
+<div class="eyebrow">Home / Comfort</div><h2>Room climate log</h2><p class="lead">Build a simple picture of the home's temperature over time and spot readings that need attention.</p>
+<section class="panel">
+<div class="row"><div class="field"><label>Room</label><input id="room" placeholder="Living room"></div><div class="field"><label>Temperature (°C)</label><input id="temp" type="number" step="0.1" placeholder="21.5"></div></div>
+<label>Optional note</label><input id="roomNote" placeholder="Heating on, window open…">
+<button class="btn" onclick="addRoom()">Save room reading</button>
+<div class="note">Manual readings only. Live sensors, automatic alerts and heating control are not connected.</div>
+</section>
+<section class="panel"><h3>Latest room readings</h3><div id="homeList" class="empty">No readings yet.</div></section>
+</div>
+<div class="tab" id="pantry">
+<div class="eyebrow">Household / Provisions</div><h2>Know what you have.</h2><p class="lead">Track quantities, expiry dates and shopping needs. Keep food moving before it goes to waste.</p>
+<section class="panel">
+<div class="row"><div class="field"><label>Item</label><input id="itemName" placeholder="Milk, eggs, rice…"></div><div class="field"><label>Quantity</label><input id="itemQty" placeholder="2 packs / low / plenty"></div></div>
+<div class="row"><div class="field"><label>Expiry date (optional)</label><input id="itemExpiry" type="date"></div><div class="field"><label>Status</label><select id="itemStatus"><option>In stock</option><option>Running low</option><option>Shopping list</option></select></div></div>
+<button class="btn" onclick="addStock()">Add provision</button>
+</section>
+<section class="panel"><h3>Pantry inventory</h3><div id="stockList" class="empty">No provisions recorded yet.</div></section>
+</div>
+<div class="tab" id="calendar">
+<div class="eyebrow">Family / Time</div><h2>Dates worth remembering.</h2><p class="lead">Birthdays, appointments, school dates, travel and reminders in one list.</p>
+<section class="panel">
+<div class="row"><div class="field"><label>Date</label><input id="eventDate" type="date"></div><div class="field"><label>Event or reminder</label><input id="eventTitle" placeholder="Birthday, appointment…"></div></div>
+<div class="row"><div class="field"><label>Who / category</label><input id="eventWho" placeholder="Family, school, work…"></div><div class="field"><label>Importance</label><select id="eventPriority"><option>Normal</option><option>Important</option><option>Very important</option></select></div></div>
+<button class="btn" onclick="addEvent()">Add to family calendar</button>
+<div class="note">This calendar is stored locally. It does not yet sync with Apple/Google Calendar or send background notifications.</div>
+</section>
+<section class="panel"><h3>Upcoming events</h3><div id="calendarList" class="empty">No events recorded yet.</div></section>
+</div>
+<div class="tab" id="kitchen">
+<div class="eyebrow">Kitchen / Everyday wellbeing</div><h2>Make something good.</h2><p class="lead">A practical meal helper based on ingredients you already have.</p>
+<section class="panel">
+<label>Ingredients available</label><textarea id="ingredients" placeholder="e.g. halal chicken, eggs, tuna, rice, tomatoes, courgettes, lentils…"></textarea>
+<div class="row"><div class="field"><label>Meal type</label><select id="mealType"><option>Any meal</option><option>Quick dinner</option><option>High protein</option><option>Light meal</option><option>Family meal</option></select></div><div class="field"><label>Time available</label><select id="mealTime"><option>30 minutes</option><option>15 minutes</option><option>45 minutes</option><option>60 minutes</option></select></div></div>
+<button class="btn" onclick="suggestMeal()">Create meal idea</button><div id="mealResult" class="item muted">Your meal idea will appear here.</div>
+</section>
+<div class="note">Meal suggestions are simple offline rules, not a live AI service. Check ingredients and dietary requirements before cooking.</div>
+</div>
+<div class="tab" id="fitness">
+<div class="eyebrow">Fitness / Consistency</div><h2>Small actions. Strong habits.</h2><p class="lead">Track weekly sessions and keep the goal visible without turning it into pressure.</p>
+<section class="panel">
+<div class="row"><div class="field"><label>Weekly target (sessions)</label><input id="gymGoal" type="number" min="1" max="7" value="3"></div><div class="field"><label>Completed this week</label><input id="gymDone" type="number" min="0" max="7" value="0"></div></div>
+<button class="btn" onclick="saveFitness()">Update fitness week</button><div id="fitnessResult" class="item muted">Set your target and update your progress.</div>
+</section>
+<div class="note">This is a manual tracker. It does not read Apple Health or a gym app.</div>
+</div>
+<div class="tab" id="briefing">
+<div class="eyebrow">Daily / Briefing</div><h2>Your household at a glance.</h2><p class="lead">A locally generated summary of the information entered into this device.</p>
+<section class="panel"><button class="btn" onclick="renderAll()">Refresh briefing</button><div id="briefingText" class="item muted"></div></section>
+</div>
+<div class="tab" id="backup">
+<div class="eyebrow">System / Data portability</div><h2>Your information stays yours.</h2><p class="lead">Create a text backup before clearing Safari data or moving to another device.</p>
+<section class="panel">
+<h3>Export backup</h3><p class="muted">Tap Generate backup, then copy the text and keep it somewhere private.</p><button class="btn" onclick="makeBackup()">Generate backup</button><textarea id="backupText" placeholder="Your backup will appear here." autocorrect="off" autocapitalize="off"></textarea>
+<h3>Restore backup</h3><p class="muted">Paste a previous Renaissance backup below. Restoring replaces the current Renaissance records on this browser.</p><textarea id="restoreText" placeholder="Paste backup text here." autocorrect="off" autocapitalize="off"></textarea><button class="btn secondary" onclick="restoreBackup()">Restore data</button>
+</section>
+<section class="panel"><h3>Privacy & connections</h3><div class="muted">• This prototype stores records in this browser's local storage.<br>• It does not automatically transmit family data to a server.<br>• Family location, room sensors, external calendars, notifications and live AI are not connected.<br>• The GitHub source repository is public: do not put passwords, access codes or sensitive family details in the code.</div></section>
+</div>
+<div class="footer">RENAISSANCE 2026 · BUILD 0.2 · LEGACY SAFARI EDITION</div>
 </main>
 <script>
 (function(){
-var keys=['family','home','provisions','calendar'];
-function read(k){try{return JSON.parse(localStorage.getItem('ren_'+k)||'[]')}catch(e){return []}}
-function write(k,a){try{localStorage.setItem('ren_'+k,JSON.stringify(a))}catch(e){alert('Storage is unavailable in this browser.')}} 
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function draw(k){var el=document.getElementById(k+'List');if(!el)return;var a=read(k);el.innerHTML='';for(var i=a.length-1;i>=0;i--){var d=document.createElement('div');d.className='entry';d.innerHTML=esc(a[i].text)+'<br><small>'+esc(a[i].date)+'</small>';el.appendChild(d)}}
-window.addEntry=function(k){var text='',v=function(id){return document.getElementById(id).value};if(k==='family'){if(!v('person')){alert('Enter a family member');return}text=v('person')+' — '+v('presence')+(v('presenceNote')?' · '+v('presenceNote'):'')}if(k==='home'){if(!v('room')||!v('temp')){alert('Enter a room and temperature');return}text=v('room')+' — '+v('temp')+' °C'}if(k==='provisions'){if(!v('item')){alert('Enter an item');return}text=v('item')+' — '+v('quantity')+(v('expiry')?' · expiry '+v('expiry'):'')}if(k==='calendar'){if(!v('eventTitle')){alert('Enter an event');return}text=(v('eventDate')?v('eventDate')+' — ':'')+v('eventTitle')}var a=read(k);a.push({text:text,date:new Date().toLocaleString()});write(k,a);draw(k);renderSummary()};
-window.suggestMeal=function(){var s=document.getElementById('ingredients').value.toLowerCase(),r='Try a balanced bowl: combine a protein you have with vegetables and rice or another whole grain. Add herbs, lemon and olive oil.';if(s.indexOf('chicken')>=0)r='Grilled chicken with the vegetables you listed, served with rice. Season with garlic, lemon, paprika and herbs.';else if(s.indexOf('tuna')>=0)r='Tuna and egg salad with tomatoes and any vegetables available; serve with whole-grain bread or potatoes.';else if(s.indexOf('egg')>=0)r='Vegetable omelette with a side salad. Add herbs and a little cheese if available.';document.getElementById('mealResult').innerHTML=esc(r)};
-window.saveFitness=function(){var g=parseInt(document.getElementById('gymGoal').value,10)||3,d=parseInt(document.getElementById('gymDone').value,10)||0;var missed=Math.max(0,g-d);localStorage.setItem('ren_fitness',JSON.stringify({goal:g,done:d,missed:missed}));document.getElementById('fitnessResult').innerHTML='Completed: <b>'+d+'</b> / '+g+' sessions. Missed target by: <b>'+missed+'</b> session(s).'};
-window.renderSummary=function(){var total=0;for(var i=0;i<keys.length;i++)total+=read(keys[i]).length;var f=JSON.parse(localStorage.getItem('ren_fitness')||'null');var s=total+' saved household entries across family, room readings, provisions and calendar.';if(f)s+=' Gym this week: '+f.done+'/'+f.goal+' sessions; '+f.missed+' missed.';document.getElementById('summary').innerHTML=esc(s);document.getElementById('briefingText').innerHTML=esc(s);};
-var nav=document.getElementById('nav');nav.onclick=function(e){var t=e.target;if(t.tagName!=='BUTTON')return;var id=t.getAttribute('data-tab');var tabs=document.getElementsByClassName('tab');for(var i=0;i<tabs.length;i++)tabs[i].className='tab'+(tabs[i].id===id?' active':'')};
-for(var j=0;j<keys.length;j++)draw(keys[j]);renderSummary();var c=document.getElementById('clock');function tick(){c.innerHTML=new Date().toLocaleString()}tick();setInterval(tick,60000);
+var KEYS=['family','home','provisions','calendar'];
+function get(k){try{var v=localStorage.getItem('ren_'+k);return v?JSON.parse(v):[]}catch(e){return []}}
+function put(k,v){try{localStorage.setItem('ren_'+k,JSON.stringify(v));return true}catch(e){alert('Storage is full or unavailable. Please export a backup and remove old entries.');return false}}
+function esc(s){return String(s===null||s===undefined?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function stamp(){return new Date().toLocaleString()}
+function day(s){if(!s)return null;var p=s.split('-');if(p.length!==3)return null;return new Date(parseInt(p[0],10),parseInt(p[1],10)-1,parseInt(p[2],10))}
+function dateLabel(s){var d=day(s);return d?d.toLocaleDateString():s}
+function showTab(id){var tabs=document.getElementsByClassName('tab'),i,buttons=document.getElementById('nav').getElementsByTagName('button');for(i=0;i<tabs.length;i++)tabs[i].className='tab'+(tabs[i].id===id?' active':'');for(i=0;i<buttons.length;i++)buttons[i].className=buttons[i].getAttribute('data-tab')===id?'active':'';window.scrollTo(0,0)}
+document.getElementById('nav').onclick=function(e){var t=e.target;if(t.tagName==='BUTTON'&&t.getAttribute('data-tab'))showTab(t.getAttribute('data-tab'))};
+function add(k,obj){var a=get(k);a.push(obj);if(put(k,a)){renderAll();}}
+window.addFamily=function(){var n=document.getElementById('person').value;if(!n){alert('Enter a family member name.');return}add('family',{name:n,status:document.getElementById('presence').value,note:document.getElementById('presenceNote').value,date:stamp()});document.getElementById('presenceNote').value=''};
+window.addRoom=function(){var r=document.getElementById('room').value,t=document.getElementById('temp').value;if(!r||t===''){alert('Enter a room and temperature.');return}add('home',{room:r,temp:t,note:document.getElementById('roomNote').value,date:stamp()});document.getElementById('roomNote').value=''};
+window.addStock=function(){var n=document.getElementById('itemName').value;if(!n){alert('Enter an item.');return}add('provisions',{name:n,qty:document.getElementById('itemQty').value,expiry:document.getElementById('itemExpiry').value,status:document.getElementById('itemStatus').value,date:stamp()});document.getElementById('itemName').value='';document.getElementById('itemQty').value='';document.getElementById('itemExpiry').value=''};
+window.addEvent=function(){var n=document.getElementById('eventTitle').value;if(!n){alert('Enter an event or reminder.');return}add('calendar',{title:n,dateValue:document.getElementById('eventDate').value,who:document.getElementById('eventWho').value,priority:document.getElementById('eventPriority').value,created:stamp()});document.getElementById('eventTitle').value='';document.getElementById('eventWho').value=''};
+window.removeRecord=function(k,i){if(!confirm('Delete this record?'))return;var a=get(k);a.splice(i,1);put(k,a);renderAll()};
+function list(k,el,fn){var a=get(k),out='',i;for(i=a.length-1;i>=0;i--)out+=fn(a[i],i);document.getElementById(el).innerHTML=out||'<div class="empty">Nothing recorded yet.</div>'}
+function renderLists(){
+list('family','familyList',function(x,i){return '<div class="item"><strong>'+esc(x.name||x.text)+'</strong> <span class="tag">'+esc(x.status||'Recorded')+'</span><div class="muted">'+esc(x.note||'')+' · '+esc(x.date||'')+'</div><button class="btn danger" onclick="removeRecord(\\'family\\','+i+')">Delete</button></div>'});
+list('home','homeList',function(x,i){return '<div class="item"><strong>'+esc(x.room||x.text)+'</strong> <span class="tag">'+esc(x.temp?x.temp+' °C':'Reading')+'</span><div class="muted">'+esc(x.note||'')+' · '+esc(x.date||'')+'</div><button class="btn danger" onclick="removeRecord(\\'home\\','+i+')">Delete</button></div>'});
+list('provisions','stockList',function(x,i){var old=!!x.text;return '<div class="item"><strong>'+esc(x.name||x.text)+'</strong> <span class="tag">'+esc(x.status||'Recorded')+'</span><div class="muted">'+esc(x.qty||'')+(x.expiry?' · Expires '+esc(dateLabel(x.expiry)):'')+' · '+esc(x.date||'')+'</div><button class="btn danger" onclick="removeRecord(\\'provisions\\','+i+')">Delete</button></div>'});
+list('calendar','calendarList',function(x,i){return '<div class="item"><strong>'+esc(x.title||x.text)+'</strong> <span class="tag">'+esc(x.priority||'Event')+'</span><div class="muted">'+esc(x.dateValue?dateLabel(x.dateValue):'Date not set')+(x.who?' · '+esc(x.who):'')+'</div><button class="btn danger" onclick="removeRecord(\\'calendar\\','+i+')">Delete</button></div>'});
+}
+function renderOverview(){
+var f=get('family'),h=get('home'),p=get('provisions'),c=get('calendar'),now=new Date(),end=new Date(now.getFullYear(),now.getMonth(),now.getDate()+7),up=[],alerts=[],i,d;
+document.getElementById('familyCount').innerHTML=f.length;document.getElementById('roomCount').innerHTML=h.length;document.getElementById('stockCount').innerHTML=p.length;
+for(i=0;i<c.length;i++){d=day(c[i].dateValue);if(d&&d>=new Date(now.getFullYear(),now.getMonth(),now.getDate())&&d<end)up.push(c[i])}
+document.getElementById('eventCount').innerHTML=up.length;
+document.getElementById('welcome').innerHTML=(now.getHours()<12?'Good morning.':(now.getHours()<18?'Good afternoon.':'Good evening.'))+' Welcome home.';
+document.getElementById('todayLine').innerHTML=now.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'})+' · Your family command centre is ready.';
+var pulse='<span class="tag">Family updates: '+f.length+'</span><span class="tag">Room readings: '+h.length+'</span><span class="tag">Provisions: '+p.length+'</span><span class="tag">Events this week: '+up.length+'</span>';
+if(f.length){var latest=f[f.length-1];pulse+='<div class="item">Latest family update: <strong>'+esc(latest.name||latest.text)+'</strong> — '+esc(latest.status||'recorded')+'</div>'}
+if(h.length){var rh=h[h.length-1];pulse+='<div class="item">Latest room reading: <strong>'+esc(rh.room||rh.text)+'</strong> — '+esc(rh.temp?rh.temp+' °C':'saved')+'</div>'}
+document.getElementById('pulse').innerHTML=pulse;
+up.sort(function(a,b){return (a.dateValue||'').localeCompare(b.dateValue||'')});
+var u='';for(i=0;i<up.length;i++)u+='<div class="item"><strong>'+esc(dateLabel(up[i].dateValue))+'</strong> · '+esc(up[i].title||up[i].text)+' <span class="tag">'+esc(up[i].priority||'Event')+'</span></div>';
+document.getElementById('upcoming').innerHTML=u||'<div class="empty">No events in the next seven days. Add birthdays, appointments or reminders in Calendar.</div>';
+for(i=0;i<p.length;i++){if(p[i].expiry){d=day(p[i].expiry);if(d){var delta=Math.floor((d-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);if(delta<0)alerts.push('<div class="item bad">Expired: <strong>'+esc(p[i].name)+'</strong> · '+esc(dateLabel(p[i].expiry))+'</div>');else if(delta<=5)alerts.push('<div class="item warn">Use soon: <strong>'+esc(p[i].name)+'</strong> · '+(delta===0?'today':delta+' day(s) left')+'</div>')}}if(p[i].status==='Running low'||p[i].status==='Shopping list')alerts.push('<div class="item warn">Restock: <strong>'+esc(p[i].name)+'</strong> · '+esc(p[i].status)+'</div>')}
+document.getElementById('pantryWatch').innerHTML=alerts.join('')||'<div class="empty">No urgent pantry reminders. Add expiry dates and mark low items to activate this panel.</div>';
+}
+window.renderAll=function(){renderLists();renderOverview();renderBriefing()};
+function renderBriefing(){var f=get('family'),h=get('home'),p=get('provisions'),c=get('calendar'),lines=[],i;lines.push('Renaissance local briefing · '+stamp());lines.push('Family updates recorded: '+f.length+'.');lines.push('Room readings recorded: '+h.length+'.');lines.push('Provisions tracked: '+p.length+'.');lines.push('Calendar entries: '+c.length+'.');for(i=0;i<c.length;i++){if(c[i].dateValue)lines.push('Calendar: '+dateLabel(c[i].dateValue)+' — '+(c[i].title||c[i].text));}document.getElementById('briefingText').innerHTML=esc(lines.join('\\n')).replace(/\\n/g,'<br>')}
+window.suggestMeal=function(){var s=document.getElementById('ingredients').value.toLowerCase(),type=document.getElementById('mealType').value,time=document.getElementById('mealTime').value,r='Build a balanced plate: a protein source, plenty of vegetables and a moderate portion of rice, potatoes or whole grains. Add lemon, herbs and spices for flavour.';if(s.indexOf('chicken')>=0)r='Lemon-herb chicken bowl: season halal chicken with garlic, paprika, cumin and lemon. Pan-cook or grill, then serve with rice and chopped tomatoes, cucumber or courgettes.';else if(s.indexOf('tuna')>=0)r='Tuna and egg power salad: combine tuna, boiled eggs, tomatoes and crunchy vegetables. Add lemon, olive oil and herbs; serve with potatoes or whole-grain bread.';else if(s.indexOf('egg')>=0)r='Vegetable omelette: cook eggs with the vegetables available, add herbs and serve with a fresh side salad.';else if(s.indexOf('lentil')>=0)r='Comforting lentil bowl: simmer lentils with onion, tomato, cumin and paprika. Serve with vegetables and a spoon of yoghurt if you like.';else if(s.indexOf('salmon')>=0||s.indexOf('fish')>=0)r='Herb fish plate: bake or pan-cook the fish with lemon, garlic and herbs. Add vegetables and a portion of rice or potatoes.';r+=' Suggested for: '+type+' · Time available: '+time+'.';document.getElementById('mealResult').innerHTML=esc(r)};
+window.saveFitness=function(){var g=parseInt(document.getElementById('gymGoal').value,10),d=parseInt(document.getElementById('gymDone').value,10);if(isNaN(g)||g<1||g>7||isNaN(d)||d<0||d>7){alert('Enter a weekly target from 1 to 7 and completed sessions from 0 to 7.');return}var pct=Math.min(100,Math.round(d/g*100)),r='Completed '+d+' of '+g+' planned sessions. '+(d>=g?'Weekly target achieved — excellent consistency.':(g-d)+' session(s) remain to reach the target.');localStorage.setItem('ren_fitness',JSON.stringify({goal:g,done:d,week:new Date().getFullYear()+'-'+new Date().getWeek}));document.getElementById('fitnessResult').innerHTML=esc(r)+'<div class="progress"><span style="width:'+pct+'%"></span></div><span class="tag">'+pct+'% of target</span>'};
+window.makeBackup=function(){var data={product:'Renaissance 2026',version:2,created:stamp(),family:get('family'),home:get('home'),provisions:get('provisions'),calendar:get('calendar'),fitness:localStorage.getItem('ren_fitness')};document.getElementById('backupText').value=JSON.stringify(data);document.getElementById('backupText').focus();document.getElementById('backupText').select();alert('Backup generated. Copy the selected text and keep it somewhere private.')};
+window.restoreBackup=function(){var raw=document.getElementById('restoreText').value;if(!raw){alert('Paste your backup first.');return}try{var d=JSON.parse(raw);if(d.product!=='Renaissance 2026'){alert('This does not look like a Renaissance backup.');return}if(!confirm('Restore this backup? Current records will be replaced.'))return;put('family',d.family||[]);put('home',d.home||[]);put('provisions',d.provisions||[]);put('calendar',d.calendar||[]);if(d.fitness)localStorage.setItem('ren_fitness',d.fitness);renderAll();alert('Backup restored.')}catch(e){alert('Backup could not be read. Check that the full text was copied.')}};
+function tick(){var el=document.getElementById('clock');el.innerHTML=new Date().toLocaleDateString()+' · '+new Date().toLocaleTimeString()}
+tick();setInterval(tick,30000);renderAll();
 })();
 </script>
-</body></html>
+</body>
+</html>
