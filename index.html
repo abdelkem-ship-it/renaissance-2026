@@ -9,51 +9,61 @@
 <title>Renaissance 2026 | Family Command Centre</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:#06101d;color:#edf8ff}
-body{background:radial-gradient(ellipse at 82% 0%,#16445b 0,transparent 42%),linear-gradient(145deg,#06101d,#0a1a2b 62%,#06101d);background-attachment:fixed}
+html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:#030914;color:#effbff}
+body{background:radial-gradient(ellipse at 50% -10%,rgba(0,206,255,.23),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(24,92,155,.2),transparent 40%),linear-gradient(150deg,#030914,#071a2c 54%,#030914);background-attachment:fixed}
 button,input,select,textarea{font:inherit}
-.top{padding:21px 16px 13px;background:rgba(4,13,24,.94);border-bottom:1px solid rgba(100,220,255,.22)}
-.brand{font-size:10px;letter-spacing:3px;color:#72e6ff;text-transform:uppercase}
-.hero{font-size:29px;font-weight:800;letter-spacing:-.7px;margin:7px 0 3px}
-.sub{font-size:12px;color:#a6c1d3;line-height:1.45}
-.clockline{margin-top:11px;color:#c9f4ff;font-size:12px}
-nav{display:block;white-space:nowrap;overflow-x:auto;padding:12px 0 2px;-webkit-overflow-scrolling:touch}
-nav button{display:inline-block;margin:0 5px 0 0;padding:9px 12px;border:1px solid rgba(106,218,250,.25);border-radius:20px;background:#10273a;color:#c8e8f4;font-size:11px}
-nav button.active{background:#0d7891;border-color:#70e8ff;color:#fff}
+.top{padding:22px 16px 13px;background:linear-gradient(180deg,rgba(3,10,20,.98),rgba(4,17,31,.94));border-bottom:1px solid rgba(94,224,255,.35);box-shadow:0 8px 32px rgba(0,0,0,.38)}
+.brand{font-size:10px;letter-spacing:3.5px;color:#75efff;text-transform:uppercase;text-shadow:0 0 12px rgba(62,222,255,.6)}
+.hero{font-size:31px;font-weight:800;letter-spacing:-1px;margin:8px 0 3px;text-shadow:0 0 24px rgba(60,214,255,.26)}
+.sub{font-size:12px;color:#a8c8da;line-height:1.5}
+.clockline{margin-top:12px;color:#d2f8ff;font-size:12px;letter-spacing:.4px}
+nav{display:block;white-space:nowrap;overflow-x:auto;padding:13px 0 3px;-webkit-overflow-scrolling:touch}
+nav button{display:inline-block;margin:0 5px 0 0;padding:9px 13px;border:1px solid rgba(106,218,250,.3);border-radius:20px;background:linear-gradient(180deg,#142e43,#0a1c2d);color:#c8e8f4;font-size:11px;box-shadow:inset 0 1px rgba(255,255,255,.06)}
+nav button.active{background:linear-gradient(135deg,#087e9d,#15a6b5);border-color:#9af3ff;color:#fff;box-shadow:0 0 18px rgba(17,198,231,.35)}
 main{max-width:1050px;margin:0 auto;padding:14px}
 .tab{display:none}.tab.active{display:block}
-.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#70dff7;margin:5px 0 9px}
-h2{font-size:19px;margin:0 0 7px;letter-spacing:-.3px}
+.eyebrow{font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:#70eaff;margin:5px 0 9px}
+h2{font-size:20px;margin:0 0 7px;letter-spacing:-.5px}
 h3{font-size:13px;margin:0 0 6px}
-.lead{font-size:12px;color:#9eb9cb;line-height:1.55;margin:0 0 14px}
-.panel,.tile{background:linear-gradient(145deg,rgba(18,45,66,.96),rgba(8,24,40,.96));border:1px solid rgba(105,208,242,.2);border-radius:16px;padding:14px;margin:11px 0;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.lead{font-size:12px;color:#a6c1d2;line-height:1.6;margin:0 0 14px}
+.panel,.tile{background:linear-gradient(145deg,rgba(17,45,68,.97),rgba(5,18,33,.98));border:1px solid rgba(91,207,244,.28);border-radius:17px;padding:15px;margin:11px 0;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.045)}
 .tiles{font-size:0;margin:0 -5px}
-.tile{display:inline-block;vertical-align:top;width:calc(50% - 10px);min-height:105px;margin:5px;font-size:12px}
-.tile .symbol{font-size:20px;margin-bottom:8px;color:#8cecff}
-.tile .value{font-size:24px;font-weight:800;color:#8cecff;margin:4px 0}
-.tile .hint{font-size:10px;color:#9bb7c9;line-height:1.4}
+.tile{display:inline-block;vertical-align:top;width:calc(50% - 10px);min-height:116px;margin:5px;font-size:12px;position:relative;overflow:hidden}
+.tile:after{content:"";position:absolute;width:90px;height:90px;border:1px solid rgba(89,224,255,.11);border-radius:50%;right:-35px;top:-35px;box-shadow:0 0 0 9px rgba(89,224,255,.025),0 0 0 19px rgba(89,224,255,.02)}
+.tile .symbol{font-size:22px;margin-bottom:8px;color:#8cecff;text-shadow:0 0 13px rgba(83,224,255,.7)}
+.tile .value{font-size:27px;font-weight:800;color:#9af2ff;margin:4px 0;text-shadow:0 0 16px rgba(60,215,255,.32)}
+.tile .hint{font-size:10px;color:#a4bfce;line-height:1.45}
 .metric{font-size:26px;font-weight:800;color:#8cecff}
 .row{display:flex;flex-wrap:wrap;margin:0 -4px}
 .field{flex:1;min-width:125px;padding:0 4px}
-label{display:block;color:#9eb9cb;font-size:10px;margin:7px 0 3px}
-input,select,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid rgba(122,207,237,.27);background:#071625;color:#edf8ff;margin:3px 0 7px;min-height:39px}
+label{display:block;color:#a7c7d7;font-size:10px;margin:7px 0 3px}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid rgba(122,207,237,.32);background:#061525;color:#edf8ff;margin:3px 0 7px;min-height:40px}
 textarea{min-height:82px;resize:vertical}
-.btn{display:inline-block;border:1px solid rgba(103,228,255,.5);border-radius:10px;background:linear-gradient(90deg,#0b617d,#117f91);color:#fff;padding:10px 13px;font-size:12px;font-weight:700;margin:5px 5px 4px 0}
-.btn.secondary{background:#172e43;border-color:rgba(130,192,218,.25);color:#c7e5f1}
+.btn{display:inline-block;border:1px solid rgba(103,228,255,.65);border-radius:10px;background:linear-gradient(110deg,#08718e,#0c9caf);color:#fff;padding:11px 15px;font-size:12px;font-weight:700;margin:5px 5px 4px 0;box-shadow:0 5px 16px rgba(0,153,190,.18)}
+.btn.secondary{background:linear-gradient(110deg,#19374d,#10283b);border-color:rgba(130,192,218,.32);color:#c7e5f1}
 .btn.danger{background:#492b37;border-color:#9c596c}
-.note{border-left:3px solid #6be4ff;background:rgba(17,70,91,.34);padding:10px 12px;border-radius:6px;color:#c8eaf5;font-size:11px;line-height:1.5;margin:10px 0}
-.muted{color:#9bb5c7;font-size:11px;line-height:1.55}
-.item{border-top:1px solid rgba(138,196,222,.14);padding:10px 0;font-size:12px;line-height:1.45}
+.note{border:1px solid rgba(86,216,255,.18);border-left:3px solid #6be4ff;background:linear-gradient(90deg,rgba(17,91,117,.38),rgba(9,37,56,.28));padding:11px 13px;border-radius:8px;color:#d2f2fa;font-size:11px;line-height:1.55;margin:11px 0}
+.muted{color:#a5c0d0;font-size:11px;line-height:1.6}
+.item{border-top:1px solid rgba(138,196,222,.17);padding:11px 0;font-size:12px;line-height:1.5}
 .item:first-child{border-top:0}
-.item strong{color:#eaf9ff}
-.tag{display:inline-block;border:1px solid rgba(107,220,247,.25);background:rgba(19,70,91,.45);border-radius:20px;padding:4px 8px;font-size:9px;color:#bceeff;margin:3px 4px 2px 0}
+.item strong{color:#f2fcff}
+.tag{display:inline-block;border:1px solid rgba(107,220,247,.32);background:rgba(19,89,112,.42);border-radius:20px;padding:4px 9px;font-size:9px;color:#c7f5ff;margin:3px 4px 2px 0}
 .good{color:#83edc1}.warn{color:#ffd27c}.bad{color:#ff9eaa}
-.progress{height:7px;background:#142b3c;border-radius:10px;overflow:hidden;margin:9px 0}
-.progress span{display:block;height:100%;background:linear-gradient(90deg,#27a8b7,#80f0d0);width:0}
-.empty{padding:12px 0;color:#829eaf;font-size:11px}
-.footer{text-align:center;padding:24px 8px;color:#6f899b;font-size:9px;letter-spacing:1px}
+.progress{height:8px;background:#142b3c;border-radius:10px;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#27a8b7,#80f0d0);width:0;box-shadow:0 0 12px rgba(85,240,215,.6)}
+.empty{padding:12px 0;color:#91acbd;font-size:11px}
+.footer{text-align:center;padding:25px 8px;color:#7995a8;font-size:9px;letter-spacing:1.3px}
 .hide{display:none}
-@media(min-width:650px){.top{padding:25px 24px 14px}.hero{font-size:36px}main{padding:22px}.tile{width:calc(25% - 10px)}.panel{padding:18px}}
+.command-hero{position:relative;overflow:hidden;padding:22px 18px 19px;margin:3px 0 17px;border-radius:20px;border:1px solid rgba(111,235,255,.48);background:radial-gradient(circle at 85% 20%,rgba(65,224,255,.27),transparent 34%),linear-gradient(120deg,rgba(8,58,83,.98),rgba(5,22,42,.98) 60%,rgba(12,46,71,.98));box-shadow:0 14px 42px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.1)}
+.command-hero:before,.command-hero:after{content:"";position:absolute;border:1px solid rgba(113,233,255,.2);border-radius:50%;width:180px;height:180px;right:-65px;top:-72px;box-shadow:0 0 0 12px rgba(100,225,255,.035),0 0 0 25px rgba(100,225,255,.025),0 0 35px rgba(73,213,255,.1)}
+.command-hero:after{width:125px;height:125px;right:-38px;top:-44px;border-color:rgba(133,245,255,.28)}
+.hero-kicker{font-size:9px;letter-spacing:2.5px;color:#9bf0ff;text-transform:uppercase}
+.hero-title{font-size:25px;font-weight:800;line-height:1.15;margin:10px 0 7px;max-width:78%;text-shadow:0 0 22px rgba(75,220,255,.28)}
+.hero-copy{font-size:11px;color:#c2dce8;line-height:1.5;max-width:80%}
+.hero-status{display:inline-block;margin-top:13px;padding:7px 10px;border-radius:20px;border:1px solid rgba(140,238,255,.35);background:rgba(2,20,35,.48);font-size:9px;letter-spacing:.8px;color:#c8f7ff}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.section-head .eyebrow{margin:0}
+@media(min-width:650px){.top{padding:25px 24px 14px}.hero{font-size:38px}main{padding:22px}.tile{width:calc(25% - 10px)}.panel{padding:19px}.hero-title{font-size:34px}}
 </style>
 </head>
 <body>
@@ -68,9 +78,10 @@ textarea{min-height:82px;resize:vertical}
 </header>
 <main>
 <div class="tab active" id="overview">
+<div class="command-hero"><div class="hero-kicker">Renaissance intelligence · private family edition</div><div class="hero-title" id="welcome">Your home. In sync.</div><div class="hero-copy" id="todayLine">One connected view of the people, plans and rhythms that make your home.</div><div class="hero-status">◆ SYSTEM ONLINE · LEGACY SAFARI MODE</div></div>
 <div class="eyebrow">Command centre / Today</div>
-<h2 id="welcome">Good day. Welcome home.</h2>
-<p class="lead" id="todayLine">Your household overview, at a glance.</p>
+<h2>Household overview</h2>
+<p class="lead">Your household at a glance.</p>
 <div class="tiles">
 <div class="tile"><div class="symbol">♡</div><div class="value" id="familyCount">0</div><h3>Family updates</h3><div class="hint">Latest check-ins recorded</div></div>
 <div class="tile"><div class="symbol">⌂</div><div class="value" id="roomCount">0</div><h3>Room readings</h3><div class="hint">Temperature logs saved</div></div>
