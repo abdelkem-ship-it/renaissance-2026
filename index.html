@@ -274,7 +274,7 @@ function esc(s){return String(s===null||s===undefined?'':s).replace(/&/g,'&amp;'
 function stamp(){return new Date().toLocaleString()}
 function day(s){if(!s)return null;var p=s.split('-');if(p.length!==3)return null;return new Date(parseInt(p[0],10),parseInt(p[1],10)-1,parseInt(p[2],10))}
 function dateLabel(s){var d=day(s);return d?d.toLocaleDateString():s}
-function showTab(id){var tabs=document.getElementsByClassName('tab'),i,buttons=document.getElementById('nav').getElementsByTagName('button');for(i=0;i<tabs.length;i++)tabs[i].className='tab'+(tabs[i].id===id?' active':'');for(i=0;i<buttons.length;i++)buttons[i].className=buttons[i].getAttribute('data-tab')===id?'active':'';document.body.className='scene-'+id;window.scrollTo(0,0);if(window.renSoundOn)playChime(id==='overview'?523:659)}
+function showTab(id){var tabs=document.getElementsByClassName('tab'),i,buttons=document.getElementById('nav').getElementsByTagName('button');for(i=0;i<tabs.length;i++)tabs[i].className='tab'+(tabs[i].id===id?' active':'');for(i=0;i<buttons.length;i++)buttons[i].className=buttons[i].getAttribute('data-tab')===id?'active':'';document.body.className='scene-'+id;window.scrollTo(0,0);if(window.renSoundOn)playSceneSound(id)}
 document.getElementById('nav').onclick=function(e){var t=e.target;if(t.tagName==='BUTTON'&&t.getAttribute('data-tab'))showTab(t.getAttribute('data-tab'))};
 function add(k,obj){var a=get(k);a.push(obj);if(put(k,a)){renderAll();}}
 window.selectFamily=function(name){var p=document.getElementById('person');if(p){p.value=name;p.focus();}var f=document.getElementById('presence');if(f)f.focus();};
@@ -314,9 +314,53 @@ window.saveFitness=function(){var g=parseInt(document.getElementById('gymGoal').
 window.makeBackup=function(){var data={product:'Renaissance 2026',version:2,created:stamp(),family:get('family'),home:get('home'),provisions:get('provisions'),calendar:get('calendar'),fitness:localStorage.getItem('ren_fitness')};document.getElementById('backupText').value=JSON.stringify(data);document.getElementById('backupText').focus();document.getElementById('backupText').select();alert('Backup generated. Copy the selected text and keep it somewhere private.')};
 window.restoreBackup=function(){var raw=document.getElementById('restoreText').value;if(!raw){alert('Paste your backup first.');return}try{var d=JSON.parse(raw);if(d.product!=='Renaissance 2026'){alert('This does not look like a Renaissance backup.');return}if(!confirm('Restore this backup? Current records will be replaced.'))return;put('family',d.family||[]);put('home',d.home||[]);put('provisions',d.provisions||[]);put('calendar',d.calendar||[]);if(d.fitness)localStorage.setItem('ren_fitness',d.fitness);renderAll();alert('Backup restored.')}catch(e){alert('Backup could not be read. Check that the full text was copied.')}};
 var audioCtx=null;window.renSoundOn=false;
-function playChime(freq){if(!window.renSoundOn)return;try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended'&&audioCtx.resume)audioCtx.resume();var o=audioCtx.createOscillator(),g=audioCtx.createGain(),now=audioCtx.currentTime;o.type='sine';o.frequency.value=freq||587;g.gain.setValueAtTime(.0001,now);g.gain.linearRampToValueAtTime(.055,now+.04);g.gain.exponentialRampToValueAtTime(.0001,now+.42);o.connect(g);g.connect(audioCtx.destination);o.start(now);o.stop(now+.44)}catch(e){}}
-function enterRenaissance(){var b=document.getElementById('cinemaIntro');if(b)b.className='dismissed';window.renSoundOn=true;var c=document.getElementById('soundControl');if(c)c.innerHTML='SOUND: ON';playChime(523);document.body.className='scene-overview'}
-function toggleRenaissanceSound(){window.renSoundOn=!window.renSoundOn;var c=document.getElementById('soundControl');if(c)c.innerHTML=window.renSoundOn?'SOUND: ON':'SOUND: OFF';if(window.renSoundOn)playChime(587)}
+function renaissanceAudio(){
+try{
+var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+if(!audioCtx)audioCtx=new AC();
+if(audioCtx.state==='suspended'&&audioCtx.resume){var rr=audioCtx.resume();if(rr&&rr.catch)rr.catch(function(){});}
+return audioCtx;
+}catch(e){return null}
+}
+function renaissanceTone(freq,start,duration,volume,wave){
+var ctx=renaissanceAudio();if(!ctx)return;
+try{
+var o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+(start||0);
+o.type=wave||'sine';o.frequency.setValueAtTime(freq,t);
+g.gain.setValueAtTime(.0001,t);
+g.gain.linearRampToValueAtTime(volume||.035,t+.055);
+g.gain.setValueAtTime(volume||.035,t+Math.max(.07,(duration||.5)-.16));
+g.gain.exponentialRampToValueAtTime(.0001,t+(duration||.5));
+o.connect(g);g.connect(ctx.destination);
+if(o.start)o.start(t);else o.noteOn(t);
+if(o.stop)o.stop(t+(duration||.5));else o.noteOff(t+(duration||.5));
+}catch(e){}
+}
+function playChime(freq){
+if(!window.renSoundOn)return;
+var root=freq||587;
+renaissanceTone(root,0,.62,.034,'sine');
+renaissanceTone(Math.round(root*1.25),.045,.52,.018,'triangle');
+renaissanceTone(Math.round(root*1.5),.10,.72,.012,'sine');
+}
+function playSceneSound(id){
+if(!window.renSoundOn)return;
+var notes={overview:[523,659,784],family:[392,523,659],home:[440,554,659],pantry:[494,622,740],calendar:[587,740,880],kitchen:[349,440,523],fitness:[440,587,698],briefing:[523,698,831],backup:[392,494,587]};
+var a=notes[id]||[523,659,784],i;
+for(i=0;i<a.length;i++)renaissanceTone(a[i],i*.105,.48,.022,i===1?'triangle':'sine');
+}
+function enterRenaissance(){
+var b=document.getElementById('cinemaIntro');if(b)b.className='dismissed';
+window.renSoundOn=true;var c=document.getElementById('soundControl');
+if(c)c.innerHTML='SOUND: ON · CINEMATIC';
+renaissanceAudio();playChime(523);document.body.className='scene-overview';
+}
+function toggleRenaissanceSound(){
+window.renSoundOn=!window.renSoundOn;
+var c=document.getElementById('soundControl');
+if(c)c.innerHTML=window.renSoundOn?'SOUND: ON · CINEMATIC':'SOUND: OFF';
+if(window.renSoundOn){renaissanceAudio();playSceneSound('overview');}
+}
 
 function tick(){var el=document.getElementById('clock');el.innerHTML=new Date().toLocaleDateString()+' · '+new Date().toLocaleTimeString()}
 document.getElementById('enterRenaissance').onclick=enterRenaissance;document.getElementById('soundControl').onclick=toggleRenaissanceSound;document.body.className='scene-overview';tick();setInterval(tick,30000);renderAll();
