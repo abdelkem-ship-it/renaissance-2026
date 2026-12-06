@@ -286,6 +286,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @keyframes reactorSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @media(max-width:600px){.hero-title{font-size:24px;max-width:78%}.command-hero{min-height:185px;padding:22px 16px}.command-hero:before{right:-55px;top:8px}.command-hero:after{right:-35px;top:28px}.family-portrait{height:155px}}
 @media(prefers-reduced-motion:reduce){.command-hero:before,.command-hero:after{animation:none}.nav button,.family-card{transition:none}}
+
+/* USEFUL SCENE CONTENT */
+.feature-grid{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.feature-card{flex:1 1 175px;min-width:0;padding:14px;border:1px solid rgba(108,201,229,.23);border-radius:13px;background:linear-gradient(145deg,rgba(18,43,65,.92),rgba(7,18,33,.98));box-shadow:inset 0 1px rgba(255,255,255,.04)}.feature-card b{display:block;color:#f0d18c;font-size:13px;margin-bottom:7px}.feature-card span{display:block;color:#b8cddd;font-size:11px;line-height:1.5}.check-row{padding:10px 0;border-bottom:1px solid rgba(111,194,221,.15);display:flex;justify-content:space-between;align-items:center;gap:8px;color:#d9eaf4;font-size:12px}.check-row:last-of-type{border-bottom:0}
 </style>
 </head>
 <body>
@@ -330,6 +333,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <article class="family-card mehdi"><div class="family-portrait"><div class="avatar-art mehdi" aria-hidden="true"><div class="avatar-hair"></div><div class="avatar-face"><i class="avatar-eye left"></i><i class="avatar-eye right"></i><i class="avatar-nose"></i><i class="avatar-mouth"></i><i class="avatar-glasses"></i><i class="avatar-beard"></i></div><div class="avatar-neck"></div><div class="avatar-jacket"></div><div class="avatar-detail"></div></div></div><div class="family-card-body"><div class="family-role">The next generation · Modern edge</div><div class="family-name">Mehdi</div><div class="family-description">Contemporary model-inspired style, with a defined moustache and neat short beard.</div><button class="family-select" onclick="selectFamily('Mehdi')">CHECK IN AS MEHDI</button></div></article>
 <article class="family-card maman"><div class="family-portrait"><div class="avatar-art maman" aria-hidden="true"><div class="avatar-hair"></div><div class="avatar-face"><i class="avatar-eye left"></i><i class="avatar-eye right"></i><i class="avatar-nose"></i><i class="avatar-mouth"></i><i class="avatar-glasses"></i><i class="avatar-beard"></i></div><div class="avatar-neck"></div><div class="avatar-jacket"></div><div class="avatar-detail"></div></div></div><div class="family-card-body"><div class="family-role">The heart of the home · Elegance</div><div class="family-name">Maman</div><div class="family-description">Glamorous, confident presence with long, glossy black hair.</div><button class="family-select" onclick="selectFamily('Maman')">CHECK IN AS MAMAN</button></div></article>
 <article class="family-card nour"><div class="family-portrait"><div class="avatar-art nour" aria-hidden="true"><div class="avatar-hair"></div><div class="avatar-face"><i class="avatar-eye left"></i><i class="avatar-eye right"></i><i class="avatar-nose"></i><i class="avatar-mouth"></i><i class="avatar-glasses"></i><i class="avatar-beard"></i></div><div class="avatar-neck"></div><div class="avatar-jacket"></div><div class="avatar-detail"></div></div></div><div class="family-card-body"><div class="family-role">The bright spirit · Contemporary</div><div class="family-name">Nour</div><div class="family-description">A youthful, polished look with a chic shorter hairstyle.</div><button class="family-select" onclick="selectFamily('Nour')">CHECK IN AS NOUR</button></div></article>
+<section class="panel"><div class="eyebrow">Together / Family rituals</div><h2>Make room for the moments.</h2><div class="feature-grid"><div class="feature-card"><b>🍽 Family table</b><span>Choose one evening to share a meal without screens</span></div><div class="feature-card"><b>🎬 Movie night</b><span>Let each person take a turn choosing the film</span></div><div class="feature-card"><b>📸 Memory of the week</b><span>Save one photo or moment worth keeping</span></div></div><button class="btn" onclick="showTab('calendar')">PLAN A FAMILY MOMENT</button></section>
 </div>
 <div class="family-shared">PROFILE ART: These are first-stage illustrated identity treatments, not generated facial portraits. Personal details and live presence are not inferred or tracked.</div>
 
@@ -352,6 +356,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <div class="note">Manual readings only. Live sensors, automatic alerts and heating control are not connected.</div>
 </section>
 <section class="panel"><h3>Latest room readings</h3><div id="homeList" class="empty">No readings yet.</div></section>
+<section class="panel"><div class="eyebrow">Home / Daily sweep</div><h2>Four quick comfort checks</h2><div class="check-row"><span>Windows and doors checked</span><span class="pill">Manual check</span></div><div class="check-row"><span>Heating and ventilation balanced</span><span class="pill">Manual check</span></div><div class="check-row"><span>Kitchen surfaces and appliances safe</span><span class="pill">Manual check</span></div><div class="check-row"><span>Lights and unused devices switched off</span><span class="pill">Manual check</span></div><p class="note">These are reminders only. Renaissance does not inspect locks, appliances or security devices.</p></section>
 </div>
 <div class="tab" id="pantry"><div class="scene-ribbon" id="ribbon-pantry"><span><i class="live-dot"></i>THE SUPPLY NETWORK · PROVISIONS</span><span>◆ R26</span></div>
 <div class="eyebrow">Household / Provisions</div><h2>Know what you have.</h2><p class="lead">Track quantities, expiry dates and shopping needs. Keep food moving before it goes to waste.</p>
@@ -361,6 +366,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <button class="btn" onclick="addStock()">Add provision</button>
 </section>
 <section class="panel"><h3>Pantry inventory</h3><div id="stockList" class="empty">No provisions recorded yet.</div></section>
+<section class="panel"><div class="eyebrow">Supply intelligence</div><h2>Keep the essentials moving</h2><div class="feature-grid"><div class="feature-card"><b>🥚 Fresh basics</b><span>Eggs · milk · yoghurt · fresh fruit</span></div><div class="feature-card"><b>🍚 Pantry staples</b><span>Rice · pasta · lentils · olive oil</span></div><div class="feature-card"><b>🧼 Home essentials</b><span>Dish soap · laundry detergent · paper goods</span></div></div><p class="note">Suggested categories only—not a claim about what is currently in your cupboards. Use the inventory above to record real stock.</p></section>
 </div>
 <div class="tab" id="calendar"><div class="scene-ribbon" id="ribbon-calendar"><span><i class="live-dot"></i>THE TIMELINE · MOMENTS THAT MATTER</span><span>◆ R26</span></div>
 <div class="eyebrow">Family / Time</div><h2>Dates worth remembering.</h2><p class="lead">Birthdays, appointments, school dates, travel and reminders in one list.</p>
@@ -371,6 +377,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <div class="note">This calendar is stored locally. It does not yet sync with Apple/Google Calendar or send background notifications.</div>
 </section>
 <section class="panel"><h3>Upcoming events</h3><div id="calendarList" class="empty">No events recorded yet.</div></section>
+<section class="panel"><div class="eyebrow">Planning / Shared contribution</div><h2>What belongs on the family timeline?</h2><div class="feature-grid"><div class="feature-card"><b>🎂 Personal milestones</b><span>Birthdays, anniversaries and celebrations</span></div><div class="feature-card"><b>🎓 Study and work</b><span>Exams, deadlines, meetings and travel</span></div><div class="feature-card"><b>🏡 Household rhythm</b><span>Shopping, appointments and family plans</span></div></div><p class="note">Each person should be able to add their own dates. Shared multi-device editing still requires the family database connection.</p></section>
 </div>
 <div class="tab" id="kitchen"><div class="scene-ribbon" id="ribbon-kitchen"><span><i class="live-dot"></i>THE KITCHEN · EVERYDAY WELLBEING</span><span>◆ R26</span></div>
 <div class="eyebrow">Kitchen / Everyday wellbeing</div><h2>Make something good.</h2><p class="lead">A practical meal helper based on ingredients you already have.</p>
@@ -380,6 +387,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <button class="btn" onclick="suggestMeal()">Create meal idea</button><div id="mealResult" class="item muted">Your meal idea will appear here.</div>
 </section>
 <div class="note">Meal suggestions are simple offline rules, not a live AI service. Check ingredients and dietary requirements before cooking.</div>
+<section class="panel"><div class="eyebrow">Kitchen / Inspiration</div><h2>Three easy family directions</h2><div class="feature-grid"><div class="feature-card"><b>🍗 Protein bowl</b><span>Halal chicken, rice, crunchy vegetables and yoghurt-herb sauce</span></div><div class="feature-card"><b>🐟 Tuna & egg plate</b><span>Tuna, boiled eggs, tomatoes, olives and warm bread</span></div><div class="feature-card"><b>🥘 One-pan supper</b><span>Chicken, courgette, peppers and spices with couscous</span></div></div><p class="note">Meal inspiration only. Adapt quantities and ingredients to the family's preferences and available stock.</p></section>
 </div>
 <div class="tab" id="fitness"><div class="scene-ribbon" id="ribbon-fitness"><span><i class="live-dot"></i>THE ENERGY DECK · FITNESS</span><span>◆ R26</span></div>
 <div class="eyebrow">Fitness / Consistency</div><h2>Small actions. Strong habits.</h2><p class="lead">Track weekly sessions and keep the goal visible without turning it into pressure.</p>
@@ -388,6 +396,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <button class="btn" onclick="saveFitness()">Update fitness week</button><div id="fitnessResult" class="item muted">Set your target and update your progress.</div>
 </section>
 <div class="note">This is a manual tracker. It does not read Apple Health or a gym app.</div>
+<section class="panel"><div class="eyebrow">Fitness / Weekly structure</div><h2>A balanced three-session rhythm</h2><div class="feature-grid"><div class="feature-card"><b>01 · Upper strength</b><span>Pressing, rows, shoulders and arms</span></div><div class="feature-card"><b>02 · Lower body</b><span>Squat pattern, hinge, calves and core</span></div><div class="feature-card"><b>03 · Back & shoulders</b><span>Lat work, upper back, delts and abs</span></div></div><p class="note">A planning template, not a prescribed programme. Log completed sessions above and adjust recovery to your needs.</p></section>
 </div>
 <div class="tab" id="morocco"><div class="scene-ribbon"><span><i class="live-dot"></i>THE ATLAS LIONS · MATCH CENTRE</span><span>◆ MOROCCO</span></div>
 <div class="morocco-hero"><div class="morocco-kicker">Morocco national team · Men</div><div class="morocco-title">DIMA MAGHRIB 🇲🇦</div><div class="morocco-pill">NEXT FIXTURE · SCHEDULE SNAPSHOT</div><div class="morocco-next">Morocco vs Lesotho</div><div class="morocco-meta">Wednesday 24 March 2027 · 2027 Africa Cup of Nations qualification<br>Venue: Morocco · Kick-off: To be confirmed</div><p class="morocco-note">Fixture details can change. Renaissance will show a confirmed kick-off and venue when the federation publishes them.</p></div>
