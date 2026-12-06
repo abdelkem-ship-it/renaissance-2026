@@ -124,6 +124,33 @@ body.scene-backup #cosmos{background:radial-gradient(ellipse at 25% 35%,rgba(115
 @media(max-width:420px){#cinemaIntro:before{width:190px;height:190px}#cinemaIntro:after{width:135px;height:135px}.intro-title{font-size:39px}}
 
 @media(min-width:650px){.top{padding:25px 24px 14px}.hero{font-size:38px}main{padding:22px}.tile{width:calc(25% - 10px)}.panel{padding:19px}.hero-title{font-size:34px}}
+
+/* FAMILY CONSTELLATION — lightweight artwork for legacy iPad */
+.family-stage{position:relative;overflow:hidden;padding:24px 18px 20px;margin:12px 0 18px;border:1px solid rgba(104,224,255,.28);border-radius:22px;background:radial-gradient(ellipse at 50% 0%,rgba(44,119,164,.28),transparent 65%),linear-gradient(145deg,rgba(10,27,48,.97),rgba(8,13,31,.98));box-shadow:0 16px 42px rgba(0,0,0,.32)}
+.family-stage:after{content:"";position:absolute;right:-65px;top:-95px;width:230px;height:230px;border:1px solid rgba(111,227,255,.14);border-radius:50%;box-shadow:0 0 0 18px rgba(94,210,255,.025),0 0 0 38px rgba(94,210,255,.02);pointer-events:none}
+.family-overline{font-size:9px;letter-spacing:3px;color:#7feaff;text-transform:uppercase}
+.family-heading{font-size:27px;font-weight:800;letter-spacing:-.7px;margin:9px 0 5px}
+.family-intro{font-size:12px;line-height:1.55;color:#a9c5d8;max-width:560px}
+.family-grid{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 22px}
+.family-card{position:relative;overflow:hidden;flex:1 1 220px;min-width:0;padding:0;border:1px solid rgba(123,218,255,.22);border-radius:18px;background:linear-gradient(160deg,rgba(19,43,69,.96),rgba(8,17,34,.98));box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.family-portrait{height:142px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 38%,rgba(117,231,255,.23),transparent 43%),linear-gradient(135deg,#102d48,#15162f 65%,#241c3d)}
+.family-portrait:before,.family-portrait:after{content:"";position:absolute;border:1px solid rgba(151,235,255,.25);border-radius:50%;width:116px;height:116px;box-shadow:0 0 24px rgba(65,205,255,.12)}
+.family-portrait:after{width:148px;height:148px;border-style:dashed;opacity:.5;animation:orbitSpin 26s linear infinite}
+.family-monogram{position:relative;z-index:1;width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;letter-spacing:-1px;color:#eaffff;border:1px solid rgba(179,246,255,.65);background:linear-gradient(145deg,rgba(78,198,231,.35),rgba(67,63,125,.52));box-shadow:0 0 28px rgba(74,215,255,.26),inset 0 0 20px rgba(142,241,255,.12)}
+.family-card.papa .family-portrait{background:radial-gradient(circle at 50% 35%,rgba(202,167,119,.25),transparent 42%),linear-gradient(135deg,#142c40,#111827 58%,#463329)}
+.family-card.mehdi .family-portrait{background:radial-gradient(circle at 50% 35%,rgba(108,210,255,.25),transparent 42%),linear-gradient(135deg,#0d3045,#101a35 58%,#263d5a)}
+.family-card.maman .family-portrait{background:radial-gradient(circle at 50% 35%,rgba(244,178,205,.27),transparent 42%),linear-gradient(135deg,#42263e,#1b1a35 60%,#5a3448)}
+.family-card.nour .family-portrait{background:radial-gradient(circle at 50% 35%,rgba(202,174,255,.25),transparent 42%),linear-gradient(135deg,#30264a,#171a36 60%,#35415f)}
+.family-card-body{padding:13px 14px 15px}
+.family-role{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#7de8ff}
+.family-name{font-size:20px;font-weight:800;margin:4px 0 5px}
+.family-description{font-size:11px;line-height:1.5;color:#b5c8d8;min-height:34px}
+.family-select{margin-top:11px;padding:8px 11px;border:1px solid rgba(109,224,255,.35);border-radius:20px;background:rgba(48,151,190,.12);color:#c9f8ff;font-size:10px;font-weight:700;letter-spacing:.5px}
+.family-card.papa .family-role{color:#e5c69c}.family-card.maman .family-role{color:#f3b6d0}.family-card.nour .family-role{color:#d1baff}
+.family-card .family-select:active{background:rgba(65,201,235,.3)}
+.family-shared{margin-top:5px;padding:12px 14px;border-radius:14px;background:rgba(61,164,197,.08);border:1px solid rgba(108,220,255,.14);font-size:11px;line-height:1.5;color:#a9c9d9}
+@media(min-width:650px){.family-card{flex-basis:calc(50% - 8px)}.family-portrait{height:168px}}
+
 </style>
 </head>
 <body>
@@ -157,6 +184,19 @@ body.scene-backup #cosmos{background:radial-gradient(ellipse at 25% 35%,rgba(115
 <div class="note">Renaissance is currently a private-to-this-browser prototype. Entries are stored on this iPad, not shared automatically with other family devices.</div>
 </div>
 <div class="tab" id="family"><div class="scene-ribbon" id="ribbon-family"><span><i class="live-dot"></i>THE PEOPLE · FAMILY SIGNAL</span><span>◆ R26</span></div>
+<section class="family-stage">
+<div class="family-overline">Renaissance · The inner circle</div>
+<div class="family-heading">Four identities. One home.</div>
+<div class="family-intro">Meet the people at the heart of your family universe. Each profile has its own visual signature; choose a profile to make a quick check-in.</div>
+</section>
+<div class="family-grid">
+<article class="family-card papa"><div class="family-portrait"><div class="family-monogram">P</div></div><div class="family-card-body"><div class="family-role">The patriarch · Signature style</div><div class="family-name">Papa</div><div class="family-description">Close buzz cut, refined glasses and a sharp, executive luxury-suit look.</div><button class="family-select" onclick="selectFamily('Papa')">CHECK IN AS PAPA</button></div></article>
+<article class="family-card mehdi"><div class="family-portrait"><div class="family-monogram">M</div></div><div class="family-card-body"><div class="family-role">The next generation · Modern edge</div><div class="family-name">Mehdi</div><div class="family-description">Contemporary model-inspired style, with a defined moustache and neat short beard.</div><button class="family-select" onclick="selectFamily('Mehdi')">CHECK IN AS MEHDI</button></div></article>
+<article class="family-card maman"><div class="family-portrait"><div class="family-monogram">M</div></div><div class="family-card-body"><div class="family-role">The heart of the home · Elegance</div><div class="family-name">Maman</div><div class="family-description">Glamorous, confident presence with long, glossy black hair.</div><button class="family-select" onclick="selectFamily('Maman')">CHECK IN AS MAMAN</button></div></article>
+<article class="family-card nour"><div class="family-portrait"><div class="family-monogram">N</div></div><div class="family-card-body"><div class="family-role">The bright spirit · Contemporary</div><div class="family-name">Nour</div><div class="family-description">A youthful, polished look with a chic shorter hairstyle.</div><button class="family-select" onclick="selectFamily('Nour')">CHECK IN AS NOUR</button></div></article>
+</div>
+<div class="family-shared">PROFILE ART: These are first-stage illustrated identity treatments, not generated facial portraits. Personal details and live presence are not inferred or tracked.</div>
+
 <div class="eyebrow">People / Presence</div><h2>Family check-in</h2><p class="lead">A simple shared-language record of who's home, away or on the way. Each person should choose to share their status.</p>
 <section class="panel">
 <div class="row"><div class="field"><label>Family member</label><input id="person" placeholder="Name"></div><div class="field"><label>Status</label><select id="presence"><option>At home</option><option>Left home</option><option>On the way</option><option>Arrived safely</option><option>Out for the day</option></select></div></div>
@@ -237,6 +277,7 @@ function dateLabel(s){var d=day(s);return d?d.toLocaleDateString():s}
 function showTab(id){var tabs=document.getElementsByClassName('tab'),i,buttons=document.getElementById('nav').getElementsByTagName('button');for(i=0;i<tabs.length;i++)tabs[i].className='tab'+(tabs[i].id===id?' active':'');for(i=0;i<buttons.length;i++)buttons[i].className=buttons[i].getAttribute('data-tab')===id?'active':'';document.body.className='scene-'+id;window.scrollTo(0,0);if(window.renSoundOn)playChime(id==='overview'?523:659)}
 document.getElementById('nav').onclick=function(e){var t=e.target;if(t.tagName==='BUTTON'&&t.getAttribute('data-tab'))showTab(t.getAttribute('data-tab'))};
 function add(k,obj){var a=get(k);a.push(obj);if(put(k,a)){renderAll();}}
+window.selectFamily=function(name){var p=document.getElementById('person');if(p){p.value=name;p.focus();}var f=document.getElementById('presence');if(f)f.focus();};
 window.addFamily=function(){var n=document.getElementById('person').value;if(!n){alert('Enter a family member name.');return}add('family',{name:n,status:document.getElementById('presence').value,note:document.getElementById('presenceNote').value,date:stamp()});document.getElementById('presenceNote').value=''};
 window.addRoom=function(){var r=document.getElementById('room').value,t=document.getElementById('temp').value;if(!r||t===''){alert('Enter a room and temperature.');return}add('home',{room:r,temp:t,note:document.getElementById('roomNote').value,date:stamp()});document.getElementById('roomNote').value=''};
 window.addStock=function(){var n=document.getElementById('itemName').value;if(!n){alert('Enter an item.');return}add('provisions',{name:n,qty:document.getElementById('itemQty').value,expiry:document.getElementById('itemExpiry').value,status:document.getElementById('itemStatus').value,date:stamp()});document.getElementById('itemName').value='';document.getElementById('itemQty').value='';document.getElementById('itemExpiry').value=''};
